@@ -23,9 +23,8 @@ DECK = (
     'official AIF-C01 exam guide</a>.'
 )
 FOOTER_NOTE = (
-    'Static export of a SurfSense artifact. Revocable public links are in SurfSense '
-    'source (<a href="https://github.com/MODSetter/SurfSense/pull/2502" target="_blank" '
-    'rel="noreferrer noopener">PR #2502</a>).'
+    'Made with <a href="https://www.surfsense.com" target="_blank" '
+    'rel="noreferrer noopener">SurfSense</a>.'
 )
 RES_CSS = """
 .res-intro { color: var(--muted); max-width: 52rem; margin: 0 0 .5rem; }

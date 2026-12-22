@@ -31,7 +31,7 @@ One revision page per AWS exam, built with SurfSense from the official exam guid
 
 {exam_block("aif-c01", "AWS Certified AI Practitioner (AIF-C01)", "", extra=" and a [Google Notebook](https://notebook.google.com/notebook/9db723f5-c789-40bf-ab89-7e15e17b16fb)")}{exam_block("clf-c02", "AWS Certified Cloud Practitioner (CLF-C02)", "")}
 
-Static exports of SurfSense artifacts. Revocable public sharing is in SurfSense source ([PR #2502](https://github.com/MODSetter/SurfSense/pull/2502)).
+Made with [SurfSense](https://www.surfsense.com).
 
 New sheets are added here as each exam is covered.
 """

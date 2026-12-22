@@ -22,9 +22,8 @@ footer = grab(r'<footer class="site-footer">.*?</footer>', AIF, "footer")
 toggle_script = grab(r"<script>\n\(\(\) => \{\n  const root.*?</script>", AIF, "toggle script")
 
 footer_note = (
-    'Static export of a SurfSense artifact. Revocable public links are in SurfSense '
-    'source (<a href="https://github.com/MODSetter/SurfSense/pull/2502" target="_blank" '
-    'rel="noreferrer noopener">PR #2502</a>); this page is the shareable copy.'
+    'Made with <a href="https://www.surfsense.com" target="_blank" '
+    'rel="noreferrer noopener">SurfSense</a>.'
 )
 footer = re.sub(r'<p class="footer-note">.*?</p>', f'<p class="footer-note">{footer_note}</p>', footer, flags=re.S)
 toggle_script = toggle_script.replace("surfsense-aif-theme", "surfsense-clf-theme")

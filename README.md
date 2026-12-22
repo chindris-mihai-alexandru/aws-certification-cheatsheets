@@ -74,6 +74,6 @@ I used the following materials to prepare for this exam. Start with the Exam Pre
 - [PartyRock: AWS Certification Exam Practice Tool](https://partyrock.aws/u/viktoria/x90SK1xu4/AWS-Certification-Exam-Practice-Tool)
 
 
-Static exports of SurfSense artifacts. Revocable public sharing is in SurfSense source ([PR #2502](https://github.com/MODSetter/SurfSense/pull/2502)).
+Made with [SurfSense](https://www.surfsense.com).
 
 New sheets are added here as each exam is covered.
