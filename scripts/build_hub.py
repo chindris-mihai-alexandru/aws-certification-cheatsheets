@@ -25,6 +25,21 @@ body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: col
 main { flex: 1; }
 """
 style = style.replace("</style>", STICKY_CSS + "</style>", 1)
+HERO_CSS = """
+.hero { position: relative; overflow: hidden; }
+.hero-mark { position: absolute; right: -1.5rem; top: 50%; transform: translateY(-50%); width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
+.hero-mark img { display: block; width: 100%; }
+.hero-mark .mark-dark { display: none; }
+:root[data-theme="dark"] .hero-mark .mark-light { display: none; }
+:root[data-theme="dark"] .hero-mark .mark-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-mark .mark-light { display: none; }
+  :root:not([data-theme="light"]) .hero-mark .mark-dark { display: block; }
+}
+@media (max-width: 860px) { .hero-mark { opacity: .08; width: 170px; right: -2rem; } }
+@media print { .hero-mark { display: none; } }
+"""
+style = style.replace("</style>", HERO_CSS + "</style>", 1)
 toggle_script = toggle_script.replace("surfsense-aif-theme", "surfsense-hub-theme")
 
 PAGE = f"""<!doctype html>
@@ -66,13 +81,14 @@ PAGE = f"""<!doctype html>
 <main id="main">
 <div class="wrap">
   <section class="hero">
+    <span class="hero-mark" aria-hidden="true"><img class="mark-light" src="assets/surfsense-mark-light.png" alt=""><img class="mark-dark" src="assets/surfsense-mark-dark.png" alt=""></span>
     <p class="eyebrow">AWS Certification</p>
     <h1>AWS Exam Cheat Sheets</h1>
-    <p class="deck">We create one revision page for each AWS exam using SurfSense, based on the official exam guides. Each sheet covers all the official domains and their respective weights, as well as key services, potential exam traps, and practice drills.</p>
+    <p class="deck">One revision page for each AWS exam, built with SurfSense from the official exam guides. Each sheet covers the official domains and weights, key services, potential exam traps, and practice drills.</p>
     <ul class="facts">
       <li>AI Practitioner (AIF-C01)</li>
       <li>Cloud Practitioner (CLF-C02)</li>
-      <li>More exams as sheets are made</li>
+      <li>More exams to follow</li>
     </ul>
     <p class="eyebrow toc-eyebrow">Exams</p>
     <ul class="toc">

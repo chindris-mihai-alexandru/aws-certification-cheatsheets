@@ -32,22 +32,11 @@ One revision page per AWS exam, built with SurfSense from the official exam guid
 
 {exam_block("aif-c01", "AWS Certified AI Practitioner (AIF-C01)", "", extra=" and a [Google Notebook](https://notebook.google.com/notebook/9db723f5-c789-40bf-ab89-7e15e17b16fb)")}{exam_block("clf-c02", "AWS Certified Cloud Practitioner (CLF-C02)", "")}
 
-Made with [SurfSense](https://www.surfsense.com).
-
-## Rebuilding the pages
-
-The pages are generated. After editing sources or resources.json, regenerate everything with:
-
-    python3 scripts/build_clf_page.py
-    python3 scripts/build_hub.py
-    python3 scripts/build_aif_resources.py
-    python3 scripts/build_readme.py
-
-Artifact markdown sources for CLF-C02 live in clf-c02/source/. The AIF-C01 page is a maintained static file; build_aif_resources.py updates its deck, footer note, and resources section.
-
-License: MIT, see LICENSE.
-
 New sheets are added here as each exam is covered.
+
+License: MIT, see LICENSE. Build instructions for maintainers live in scripts/README.md.
+
+Made with [SurfSense](https://www.surfsense.com).
 """
 (HERE / "README.md").write_text(readme)
 print("README.md bytes:", len(readme))

@@ -45,6 +45,20 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .review + .domain { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
+.hero { position: relative; overflow: hidden; }
+.hero-mark { position: absolute; right: -1.5rem; top: 50%; transform: translateY(-50%); width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
+.hero-mark img { display: block; width: 100%; }
+.hero-mark .mark-dark { display: none; }
+:root[data-theme="dark"] .hero-mark .mark-light { display: none; }
+:root[data-theme="dark"] .hero-mark .mark-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-mark .mark-light { display: none; }
+  :root:not([data-theme="light"]) .hero-mark .mark-dark { display: block; }
+}
+@media (max-width: 860px) { .hero-mark { opacity: .08; width: 170px; right: -2rem; } }
+@media print { .hero-mark { display: none; } }
+.podcast-short { margin-top: 1rem; max-width: 34rem; }
+.podcast-short summary { font-size: .85rem; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
 .review { width: 100vw; margin-left: calc(50% - 50vw); }
@@ -226,6 +240,15 @@ resources_html = f"""
       {''.join(res_group(g) for g in RES["groups"])}
     </section>"""
 
+short_block = ""
+if (SITE / "clf-c02-podcast-short.mp3").exists():
+    short_block = """<details class="podcast-short"><summary>Short version (about 3 minutes)</summary>
+      <audio controls preload="metadata" src="clf-c02-podcast-short.mp3">
+        Your browser does not support audio playback. <a href="clf-c02-podcast-short.mp3">Download the MP3</a>.
+      </audio>
+      </details>
+"""
+
 PAGE = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -265,6 +288,7 @@ PAGE = f"""<!doctype html>
 <main id="main">
 <div class="wrap">
   <section class="hero">
+    <span class="hero-mark" aria-hidden="true"><img class="mark-light" src="../assets/surfsense-mark-light.png" alt=""><img class="mark-dark" src="../assets/surfsense-mark-dark.png" alt=""></span>
     <p class="eyebrow"><a href="../">All AWS exams</a></p>
     <p class="eyebrow">AWS Certified Cloud Practitioner · CLF-C02</p>
     <h1>CLF-C02 Cheat Sheet</h1>
@@ -323,7 +347,7 @@ PAGE = f"""<!doctype html>
       <audio controls preload="metadata" src="clf-c02-weak-spot-drills.mp3">
         Your browser does not support audio playback. <a href="clf-c02-weak-spot-drills.mp3">Download the MP3</a>.
       </audio>
-    </section>
+{short_block}    </section>
 {resources_html}
   </div>
 </div>

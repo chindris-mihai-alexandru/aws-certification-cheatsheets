@@ -81,6 +81,28 @@ elif "100dvh" not in page:
     j = _main_style_end(page)
     page = page[:j] + STICKY_CSS + page[j:]
 
+HERO_CSS = """
+.hero { position: relative; overflow: hidden; }
+.hero-mark { position: absolute; right: -1.5rem; top: 50%; transform: translateY(-50%); width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
+.hero-mark img { display: block; width: 100%; }
+.hero-mark .mark-dark { display: none; }
+:root[data-theme="dark"] .hero-mark .mark-light { display: none; }
+:root[data-theme="dark"] .hero-mark .mark-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-mark .mark-light { display: none; }
+  :root:not([data-theme="light"]) .hero-mark .mark-dark { display: block; }
+}
+@media (max-width: 860px) { .hero-mark { opacity: .08; width: 170px; right: -2rem; } }
+@media print { .hero-mark { display: none; } }
+"""
+HERO_MARKUP = ('<span class="hero-mark" aria-hidden="true">'
+               '<img class="mark-light" src="../assets/surfsense-mark-light.png" alt="">'
+               '<img class="mark-dark" src="../assets/surfsense-mark-dark.png" alt=""></span>')
+if "hero-mark" not in page:
+    j = _main_style_end(page)
+    page = page[:j] + HERO_CSS + page[j:]
+    page = page.replace('<section class="hero">', '<section class="hero">\n    ' + HERO_MARKUP, 1)
+
 TOC_ROW = ('<li><a href="#resources-used-to-prep"><span class="toc-num">06</span>'
            '<span class="toc-label">Resources used to prep</span>'
            '<span class="toc-weight">Prep links</span></a></li>')

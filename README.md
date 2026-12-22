@@ -75,19 +75,8 @@ I used the following materials to prepare for this exam. Start with the Exam Pre
 - [PartyRock: AWS Certification Exam Practice Tool](https://partyrock.aws/u/viktoria/x90SK1xu4/AWS-Certification-Exam-Practice-Tool)
 
 
-Made with [SurfSense](https://www.surfsense.com).
-
-## Rebuilding the pages
-
-The pages are generated. After editing sources or resources.json, regenerate everything with:
-
-    python3 scripts/build_clf_page.py
-    python3 scripts/build_hub.py
-    python3 scripts/build_aif_resources.py
-    python3 scripts/build_readme.py
-
-Artifact markdown sources for CLF-C02 live in clf-c02/source/. The AIF-C01 page is a maintained static file; build_aif_resources.py updates its deck, footer note, and resources section.
-
-License: MIT, see LICENSE.
-
 New sheets are added here as each exam is covered.
+
+License: MIT, see LICENSE. Build instructions for maintainers live in scripts/README.md.
+
+Made with [SurfSense](https://www.surfsense.com).
