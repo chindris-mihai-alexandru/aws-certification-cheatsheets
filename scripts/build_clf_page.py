@@ -44,6 +44,12 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .podcast-note { color: var(--muted); font-size: .9rem; max-width: 52rem; }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
+main { flex: 1; }
+.review { width: 100vw; margin-left: calc(50% - 50vw); }
+.traps strong { color: var(--ink); }
+.traps .trap-sub { display: block; margin-top: .2rem; }
+@media print { .review { width: auto; margin-left: 0; } }
 .res-intro { color: var(--muted); max-width: 52rem; margin: 0 0 .5rem; }
 .res-group h3 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .25rem; }
 .res-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
@@ -147,14 +153,12 @@ for num, label, weight, key in DOMAINS:
 # traps
 trap_items = []
 for it in sections["Exam Traps (Easy-to-Confuse Pairs)"]:
-    parts = []
-    for s in it["subs"]:
-        parts.append(f'{esc(s["name"])}: {esc(s["text"])}')
-    lead = esc(it["name"]) + (": " if it["text"] == "" else f": {esc(it['text'])}")
-    body = " ".join(filter(None, [lead.strip(), *parts]))
-    if it["pick"]:
-        body += f' <em>{esc(it["pick"])}</em>'
-    trap_items.append(f"<li><strong>{body}</strong></li>" if False else f"<li>{body}</li>")
+    lead = esc(it["name"]) + (f": {esc(it['text'])}" if it["text"] else "")
+    subs = "".join(
+        f'<span class="trap-sub">{esc(s["name"])}: {esc(s["text"])}</span>' for s in it["subs"]
+    )
+    pick = f'<span class="trap-sub"><em>{esc(it["pick"])}</em></span>' if it["pick"] else ""
+    trap_items.append(f"<li><strong>{lead}</strong>{subs}{pick}</li>")
 traps_html = "\n".join(trap_items)
 
 # drills as a domain section
@@ -278,11 +282,14 @@ PAGE = f"""<!doctype html>
   <div class="domains">
 {domains_html}
     <section class="review" aria-labelledby="exam-traps">
-      <h2 id="exam-traps">Exam traps</h2>
-      <ul class="traps">
+      <div class="wrap">
+        <p class="eyebrow">Review</p>
+        <h2 id="exam-traps">Exam traps</h2>
+        <ul class="traps">
 {traps_html}
-      </ul>
-      <p class="check">When two options look right, the deciding word is usually in the question: <em>laptop</em>, <em>encrypted</em>, <em>7 hours</em>, <em>without EC2</em>.</p>
+        </ul>
+        <p class="check">When two options look right, the deciding word is usually in the question: <em>laptop</em>, <em>encrypted</em>, <em>7 hours</em>, <em>without EC2</em>.</p>
+      </div>
     </section>
 {drills_html}
     <section class="domain" aria-labelledby="flashcards">

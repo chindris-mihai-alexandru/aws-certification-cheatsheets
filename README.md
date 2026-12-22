@@ -2,6 +2,7 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/surfsense-mark-dark.png">
   <img src="assets/surfsense-mark-light.png" alt="SurfSense" width="80" align="right">
 </picture>
+<a href="https://notebook.google.com/notebook/9db723f5-c789-40bf-ab89-7e15e17b16fb"><img src="assets/google-g.png" alt="Google Notebook" width="80" align="right"></a>
 
 # AWS Exam Cheat Sheets
 
@@ -75,5 +76,18 @@ I used the following materials to prepare for this exam. Start with the Exam Pre
 
 
 Made with [SurfSense](https://www.surfsense.com).
+
+## Rebuilding the pages
+
+The pages are generated. After editing sources or resources.json, regenerate everything with:
+
+    python3 scripts/build_clf_page.py
+    python3 scripts/build_hub.py
+    python3 scripts/build_aif_resources.py
+    python3 scripts/build_readme.py
+
+Artifact markdown sources for CLF-C02 live in clf-c02/source/. The AIF-C01 page is a maintained static file; build_aif_resources.py updates its deck, footer note, and resources section.
+
+License: MIT, see LICENSE.
 
 New sheets are added here as each exam is covered.

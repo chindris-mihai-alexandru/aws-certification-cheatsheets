@@ -377,6 +377,12 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .podcast-note { color: var(--muted); font-size: .9rem; max-width: 52rem; }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
+main { flex: 1; }
+.review { width: 100vw; margin-left: calc(50% - 50vw); }
+.traps strong { color: var(--ink); }
+.traps .trap-sub { display: block; margin-top: .2rem; }
+@media print { .review { width: auto; margin-left: 0; } }
 .res-intro { color: var(--muted); max-width: 52rem; margin: 0 0 .5rem; }
 .res-group h3 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .25rem; }
 .res-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
@@ -514,17 +520,20 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
       </ul>
     </section>
     <section class="review" aria-labelledby="exam-traps">
-      <h2 id="exam-traps">Exam traps</h2>
-      <ul class="traps">
-<li>Client VPN vs Site-to-Site VPN: Client VPN: For individual laptops or devices (end-user access). Site-to-Site: For connecting entire networks (e.g., office to AWS VPC).</li>
-<li>Direct Connect vs VPN: Direct Connect: Private connection, not encrypted. VPN: Encrypted connection.</li>
-<li>KMS Encryption: Required for CloudTrail logs (to protect audit logs). <em>Trap: If a question says "CloudTrail logs are encrypted," pick KMS.</em></li>
-<li>Elasticity vs High Availability: Elasticity: Ability to scale resources up/down automatically. High Availability: Design to ensure uptime during failures (e.g., via multi-AZ).</li>
-<li>Organizations Billing vs Control: Consolidated Billing: cost isolation across accounts. SCPs, Budgets, IAM Roles: governance and access control.</li>
-<li>S3 Static Website Hosting: Can host static websites without EC2. <em>Trap: Questions may imply EC2 is required – pick S3 only.</em></li>
-<li>RDS Backups &amp; Security Groups: <em>Trap: Questions may suggest AWS controls both – pick "AWS manages backups, customer manages security groups."</em></li>
-      </ul>
-      <p class="check">When two options look right, the deciding word is usually in the question: <em>laptop</em>, <em>encrypted</em>, <em>7 hours</em>, <em>without EC2</em>.</p>
+      <div class="wrap">
+        <p class="eyebrow">Review</p>
+        <h2 id="exam-traps">Exam traps</h2>
+        <ul class="traps">
+<li><strong>Client VPN vs Site-to-Site VPN</strong><span class="trap-sub">Client VPN: For individual laptops or devices (end-user access).</span><span class="trap-sub">Site-to-Site: For connecting entire networks (e.g., office to AWS VPC).</span></li>
+<li><strong>Direct Connect vs VPN</strong><span class="trap-sub">Direct Connect: Private connection, not encrypted.</span><span class="trap-sub">VPN: Encrypted connection.</span></li>
+<li><strong>KMS Encryption: Required for CloudTrail logs (to protect audit logs).</strong><span class="trap-sub"><em>Trap: If a question says "CloudTrail logs are encrypted," pick KMS.</em></span></li>
+<li><strong>Elasticity vs High Availability</strong><span class="trap-sub">Elasticity: Ability to scale resources up/down automatically.</span><span class="trap-sub">High Availability: Design to ensure uptime during failures (e.g., via multi-AZ).</span></li>
+<li><strong>Organizations Billing vs Control</strong><span class="trap-sub">Consolidated Billing: cost isolation across accounts.</span><span class="trap-sub">SCPs, Budgets, IAM Roles: governance and access control.</span></li>
+<li><strong>S3 Static Website Hosting: Can host static websites without EC2.</strong><span class="trap-sub"><em>Trap: Questions may imply EC2 is required – pick S3 only.</em></span></li>
+<li><strong>RDS Backups &amp; Security Groups</strong><span class="trap-sub"><em>Trap: Questions may suggest AWS controls both – pick "AWS manages backups, customer manages security groups."</em></span></li>
+        </ul>
+        <p class="check">When two options look right, the deciding word is usually in the question: <em>laptop</em>, <em>encrypted</em>, <em>7 hours</em>, <em>without EC2</em>.</p>
+      </div>
     </section>
 
     <section class="domain" aria-labelledby="weak-topic-drills">

@@ -64,8 +64,22 @@ assert n == 1, "deck not found"
 page, n = re.subn(r'<p class="footer-note">.*?</p>', f'<p class="footer-note">{FOOTER_NOTE}</p>', page, count=1, flags=re.S)
 assert n == 1, "footer note not found"
 
+STICKY_CSS = """
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; }
+"""
+# A previous run inserted RES_CSS into the noscript style (the first </style>);
+# strip it from there, then insert into the main stylesheet (after @font-face).
+if ".res-intro" in page.split("@font-face")[0]:
+    page = re.sub(r"\n\.res-intro \{.*?\n\.res-note \{.*?\}\n", "\n", page, count=1, flags=re.S)
+def _main_style_end(src):
+    return src.find("</style>", src.find("@font-face"))
 if ".res-links" not in page:
-    page = page.replace("</style>", RES_CSS + "</style>", 1)
+    j = _main_style_end(page)
+    page = page[:j] + RES_CSS + STICKY_CSS + page[j:]
+elif "100dvh" not in page:
+    j = _main_style_end(page)
+    page = page[:j] + STICKY_CSS + page[j:]
 
 TOC_ROW = ('<li><a href="#resources-used-to-prep"><span class="toc-num">06</span>'
            '<span class="toc-label">Resources used to prep</span>'

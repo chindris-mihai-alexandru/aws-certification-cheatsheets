@@ -20,6 +20,11 @@ toggle_script = grab(r"<script>\n\(\(\) => \{\n  const root.*?</script>", "toggl
 note = ('Made with <a href="https://www.surfsense.com" target="_blank" '
         'rel="noreferrer noopener">SurfSense</a>.')
 footer = re.sub(r'<p class="footer-note">.*?</p>', f'<p class="footer-note">{note}</p>', footer, flags=re.S)
+STICKY_CSS = """
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; }
+"""
+style = style.replace("</style>", STICKY_CSS + "</style>", 1)
 toggle_script = toggle_script.replace("surfsense-aif-theme", "surfsense-hub-theme")
 
 PAGE = f"""<!doctype html>
