@@ -89,3 +89,94 @@ _Answer: AWS Schema Conversion Tool (SCT)_
 - AWS Marketplace allows users to order on-demand instances with discounts
 
 _Answer: AWS Marketplace is a platform to buy and sell software, not to resell Spot capacity or order Direct Connect_
+
+**11. Which of the following AWS services provides a scalable, shared file system that can be mounted by multiple EC2 instances, EKS clusters, and on-premises systems?**
+
+- Amazon EBS
+- Amazon S3
+- Amazon EFS
+- Amazon Workspaces Web
+
+_Answer: Amazon EFS_
+
+**12. Which benefit of the AWS Cloud emphasizes the ability to adapt quickly to changing business needs and market demands?**
+
+- Agility
+- Cost Optimization
+- Reliability
+- Performance Efficiency
+
+_Answer: Agility_
+
+**13. What is the primary benefit of using AWS Spot Instances over On-Demand Instances?**
+
+- Guaranteed availability for mission-critical workloads
+- Lower cost for interruptible workloads
+- Higher performance for stateful applications
+- Improved network latency
+
+_Answer: Lower cost for interruptible workloads_
+
+**14. Which AWS service is used to manage and organize AWS resources across multiple accounts and regions using centralized policies and cost isolation?**
+
+- AWS Budgets
+- AWS Cost Explorer
+- AWS Organizations
+- AWS IAM Roles
+
+_Answer: AWS Organizations_
+
+**15. Which AWS service enables customers to build and manage machine learning models with a fully managed service, including training, hosting, and monitoring?**
+
+- Amazon SageMaker
+- Amazon Kinesis
+- Amazon DynamoDB
+- Amazon QuickSight
+
+_Answer: Amazon SageMaker_
+
+**16. Which AWS service allows customers to store and retrieve data from a highly available, scalable, and durable object storage system with different storage classes optimized for various access patterns?**
+
+- Amazon S3
+- Amazon EBS
+- Amazon RDS
+- Amazon EFS
+
+_Answer: Amazon S3_
+
+**17. Which AWS service provides real-time data streaming and ingestion for analytics and machine learning workloads?**
+
+- Amazon Redshift
+- Amazon DynamoDB
+- Amazon Kinesis
+- Amazon EMR
+
+_Answer: Amazon Kinesis_
+
+**18. Which AWS service is used to deliver content to end users with low latency and high availability by caching content at edge locations?**
+
+- Amazon Route 53
+- Amazon VPC
+- Amazon CloudFront
+- AWS Direct Connect
+
+_Answer: Amazon CloudFront_
+
+**19. Which AWS pricing model is best suited for applications with constant, predictable, always-on usage that requires a steady, cost-effective baseline?**
+
+- Reserved Instances
+- Savings Plans
+- On-Demand Instances
+- Spot Instances
+
+_Answer: Savings Plans_
+
+**20. Which AWS Support plan includes access to a dedicated support engineer, 24/7 phone support, and a SLA of 1 hour for critical issues?**
+
+- Enterprise Support
+- Business Support
+- Basic Support
+- Developer Support
+
+_Answer: Enterprise Support_
+
