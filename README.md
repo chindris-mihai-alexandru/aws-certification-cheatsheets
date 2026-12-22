@@ -2,25 +2,16 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/surfsense-mark-dark.png">
   <img src="assets/surfsense-mark-light.png" alt="SurfSense" width="80" align="right">
 </picture>
-<a href="https://notebook.google.com/notebook/9db723f5-c789-40bf-ab89-7e15e17b16fb"><img src="assets/google-g.png" alt="Google Notebook" width="80" align="right"></a>
 
-# AIF-C01 cheat sheets
+# AWS Exam Cheat Sheets
 
-**AWS Certified AI Practitioner**
+**AWS Certification revision pages**
 
-A read-only study sheet covering the five exam domains, shared as a page and as a Google Notebook.
+One read-only study page per AWS exam, made in SurfSense from the official exam guides. Each page has a light/dark toggle and covers the exam domains with weights, the key services, exam traps, and drills.
 
-- Fundamentals of AI and ML (20%)
-- Fundamentals of Generative AI (24%)
-- Applications of Foundation Models (28%)
-- Guidelines for Responsible AI (14%)
-- Security, Compliance, and Governance for AI Solutions (14%)
+- [AWS Certified AI Practitioner (AIF-C01)](https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/aif-c01/) — also as a [Google Notebook](https://notebook.google.com/notebook/9db723f5-c789-40bf-ab89-7e15e17b16fb)
+- [AWS Certified Cloud Practitioner (CLF-C02)](https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/clf-c02/) — with flashcards, a practice quiz, and a podcast
 
-The published page has a light/dark toggle and links each service to the current AWS documentation; it is a static export of a SurfSense artifact. The Google Notebook holds its own notes for the same exam.
+Static exports of SurfSense artifacts. Revocable public sharing is in SurfSense source ([PR #2502](https://github.com/MODSetter/SurfSense/pull/2502)).
 
-## Study resources
-
-- [SurfSense cheatsheet](https://chindris-mihai-alexandru.github.io/aws-aif-c01-cheatsheet/)
-- [Google Notebook cheatsheet](https://notebook.google.com/notebook/9db723f5-c789-40bf-ab89-7e15e17b16fb)
-
-Public artifact sharing is not live in SurfSense yet; follow [PR #2502](https://github.com/MODSetter/SurfSense/pull/2502) for status.
+New sheets are added here as each exam is covered.

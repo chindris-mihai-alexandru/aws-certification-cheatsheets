@@ -7,22 +7,22 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
-<title>AWS Certified AI Practitioner AIF-C01 Cheat Sheet</title>
-<meta name="description" content="AIF-C01 cheat sheet: the five exam domains, key AWS AI services, and the traps to watch for.">
-<meta property="og:title" content="AWS Certified AI Practitioner AIF-C01 Cheat Sheet">
-<meta property="og:description" content="The five AIF-C01 exam domains, key AWS AI services, and the traps to watch for.">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://chindris-mihai-alexandru.github.io/aws-aif-c01-cheatsheet/">
+<title>AWS Exam Cheat Sheets</title>
+<meta name="description" content="Revision cheat sheets for AWS certification exams, made in SurfSense from the official exam guides.">
+<meta property="og:title" content="AWS Exam Cheat Sheets">
+<meta property="og:description" content="Revision cheat sheets for AWS certification exams, made in SurfSense from the official exam guides.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/">
 <meta property="og:site_name" content="SurfSense">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AWS Certified AI Practitioner AIF-C01 Cheat Sheet">
-<meta name="twitter:description" content="The five AIF-C01 exam domains, key AWS AI services, and the traps to watch for.">
-<link rel="canonical" href="https://chindris-mihai-alexandru.github.io/aws-aif-c01-cheatsheet/">
+<meta name="twitter:title" content="AWS Exam Cheat Sheets">
+<meta name="twitter:description" content="Revision cheat sheets for AWS certification exams, made in SurfSense from the official exam guides.">
+<link rel="canonical" href="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
 (() => {
   try {
-    const theme = localStorage.getItem("surfsense-aif-theme");
+    const theme = localStorage.getItem("surfsense-hub-theme");
     if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
   } catch {}
 })();
@@ -404,167 +404,28 @@ h2 {
   </div>
 </header>
 <main id="main">
-  <div class="wrap">
-    <section class="hero">
-      <p class="eyebrow">AWS Certified AI Practitioner</p>
-      <h1>AIF-C01 Cheat Sheet</h1>
-      <p class="deck">The five exam domains, the services and concepts each one tests, and the traps to watch for. Based on the <a href="https://d1.awsstatic.com/training-and-certification/docs-ai-practitioner/AWS-Certified-AI-Practitioner_Exam-Guide.pdf" target="_blank" rel="noreferrer noopener">official AIF-C01 exam guide</a>.</p>
-      <ul class="facts">
-        <li>65 questions</li>
-        <li>50 scored</li>
-        <li>90 minutes</li>
-        <li>700 to pass</li>
-        <li>5 domains</li>
-      </ul>
-      <nav aria-label="On this page">
-        <p class="eyebrow toc-eyebrow">On this page</p>
-        <ol class="toc">
-<li><a href="#fundamentals-of-ai-and-ml"><span class="toc-num">01</span><span class="toc-label">Fundamentals of AI and ML</span><span class="toc-weight">20%</span></a></li>
-<li><a href="#fundamentals-of-generative-ai"><span class="toc-num">02</span><span class="toc-label">Fundamentals of Generative AI</span><span class="toc-weight">24%</span></a></li>
-<li><a href="#applications-of-foundation-models"><span class="toc-num">03</span><span class="toc-label">Applications of Foundation Models</span><span class="toc-weight">28%</span></a></li>
-<li><a href="#guidelines-for-responsible-ai"><span class="toc-num">04</span><span class="toc-label">Guidelines for Responsible AI</span><span class="toc-weight">14%</span></a></li>
-<li><a href="#security-compliance-and-governance"><span class="toc-num">05</span><span class="toc-label">Security, Compliance &amp; Governance</span><span class="toc-weight">14%</span></a></li>
-<li><a href="#exam-traps"><span class="toc-num">&mdash;</span><span class="toc-label">Exam traps</span><span class="toc-weight">Review</span></a></li>
-        </ol>
-      </nav>
-    </section>
-    <div class="domains">
-
-<section class="domain" aria-labelledby="fundamentals-of-ai-and-ml">
-  <div class="domain-head">
-    <span class="domain-num" aria-hidden="true">01</span>
-    <h2 id="fundamentals-of-ai-and-ml">Fundamentals of AI and ML</h2>
-    <span class="weight" title="Exam weight">20%</span>
-  </div>
-  <ul class="terms">
-<li><span class="term">AI</span><span class="def">Broad field of creating systems that perform tasks requiring human intelligence.</span></li>
-<li><span class="term">ML</span><span class="def">Subset of AI that uses data to learn patterns and make predictions.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/what-is/deep-learning/" target="_blank" rel="noreferrer noopener">Deep learning</a></span><span class="def">ML approach using neural networks with multiple layers to model complex patterns.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/what-is/generative-ai/" target="_blank" rel="noreferrer noopener">Generative AI</a></span><span class="def">AI that creates new content (text, images, audio) based on learned patterns.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/what-is/foundation-models/" target="_blank" rel="noreferrer noopener">Foundation model</a></span><span class="def">Large-scale pre-trained model that can be adapted for various tasks.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/what-is/large-language-model/" target="_blank" rel="noreferrer noopener">LLM</a></span><span class="def">Large Language Model that generates human-like text.</span></li>
-<li><span class="term">Token</span><span class="def">Smallest unit of text input processed by a model (e.g., a word or subword).</span></li>
-<li><span class="term">Embedding</span><span class="def">Numerical vector representing the meaning of a word or phrase.</span></li>
-<li><span class="term">Vector</span><span class="def">Mathematical representation of data used in models for similarity comparisons.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/what-is/retrieval-augmented-generation/" target="_blank" rel="noreferrer noopener">RAG</a></span><span class="def">Retrieval-Augmented Generation that fetches relevant information from external sources before generating responses.</span></li>
-<li><span class="term">Agent</span><span class="def">Autonomous system that can perform tasks, make decisions, and interact with environments.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/what-is/prompt-engineering/" target="_blank" rel="noreferrer noopener">Prompt engineering</a></span><span class="def">Technique of crafting effective input prompts to guide AI behavior.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html" target="_blank" rel="noreferrer noopener">Fine-tuning</a></span><span class="def">Process of adapting a pre-trained model to a specific task using custom data.</span></li>
-<li><span class="term">Inference</span><span class="def">Process of using a trained model to make predictions or generate output.</span></li>
-<li><span class="term">Context window</span><span class="def">Maximum length of input text a model can process at once.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html" target="_blank" rel="noreferrer noopener">Temperature</a></span><span class="def">Controls randomness in model output (higher = more diverse responses).</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html" target="_blank" rel="noreferrer noopener">Top-p</a></span><span class="def">Limits output diversity by selecting the most probable tokens up to a cumulative probability threshold.</span></li>
-  </ul>
-</section>
-
-<section class="domain" aria-labelledby="fundamentals-of-generative-ai">
-  <div class="domain-head">
-    <span class="domain-num" aria-hidden="true">02</span>
-    <h2 id="fundamentals-of-generative-ai">Fundamentals of Generative AI</h2>
-    <span class="weight" title="Exam weight">24%</span>
-  </div>
-  <ul class="terms">
-<li><span class="term"><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html" target="_blank" rel="noreferrer noopener">Amazon SageMaker JumpStart</a></span><span class="def">Offers pre-built templates and pre-trained models (text/image generation) for rapid deployment with minimal coding.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html" target="_blank" rel="noreferrer noopener">Amazon Bedrock</a></span><span class="def">Fully managed service providing access to Foundation models via a single API; no infrastructure or code management required.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html" target="_blank" rel="noreferrer noopener">Amazon Bedrock Playground</a></span><span class="def">Interactive environment for testing and experimenting with models.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html" target="_blank" rel="noreferrer noopener">Amazon Q</a></span><span class="def">AI-powered assistant that can understand and work with company data and systems.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html" target="_blank" rel="noreferrer noopener">Amazon Comprehend</a></span><span class="def">Analyzes text for sentiment, entities, and topics.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html" target="_blank" rel="noreferrer noopener">Transcribe</a></span><span class="def">Converts audio to text.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/translate/latest/dg/what-is.html" target="_blank" rel="noreferrer noopener">Translate</a></span><span class="def">Translates text between languages.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html" target="_blank" rel="noreferrer noopener">Lex</a></span><span class="def">Enables building conversational AI (chatbots).</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/polly/latest/dg/what-is.html" target="_blank" rel="noreferrer noopener">Polly</a></span><span class="def">Synthesizes natural-sounding speech from text.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html" target="_blank" rel="noreferrer noopener">Rekognition</a></span><span class="def">Detects objects, faces, and text in images or videos.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/textract/latest/dg/what-is.html" target="_blank" rel="noreferrer noopener">Textract</a></span><span class="def">Extracts text from scanned documents and PDFs.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/kendra/latest/dg/what-is-kendra.html" target="_blank" rel="noreferrer noopener">Kendra</a></span><span class="def">Enables search across unstructured data using AI.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html" target="_blank" rel="noreferrer noopener">Personalize</a></span><span class="def">Recommends content based on user behavior.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/forecast/latest/dg/what-is-forecast.html" target="_blank" rel="noreferrer noopener">Forecast</a></span><span class="def">Predicts future trends from time-series data.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/frauddetector/latest/ug/what-is-frauddetector.html" target="_blank" rel="noreferrer noopener">Fraud Detector</a></span><span class="def">Identifies potential fraudulent activity in real time.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html" target="_blank" rel="noreferrer noopener">Macie</a></span><span class="def">Detects sensitive data and classifies it for security.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html" target="_blank" rel="noreferrer noopener">PrivateLink</a></span><span class="def">Provides private connectivity between AWS VPCs and on-premises systems.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" target="_blank" rel="noreferrer noopener">IAM</a></span><span class="def">Controls access to AWS resources using roles, policies, and permissions.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html" target="_blank" rel="noreferrer noopener">CloudWatch</a></span><span class="def">Monitors and logs system performance and model activity.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html" target="_blank" rel="noreferrer noopener">CloudTrail</a></span><span class="def">Tracks API calls and user actions for auditing and security.</span></li>
-  </ul>
-</section>
-
-<section class="domain" aria-labelledby="applications-of-foundation-models">
-  <div class="domain-head">
-    <span class="domain-num" aria-hidden="true">03</span>
-    <h2 id="applications-of-foundation-models">Applications of Foundation Models</h2>
-    <span class="weight" title="Exam weight">28%</span>
-  </div>
-  <ul class="terms">
-<li><span class="term">Model choice</span><span class="def">Selecting a Foundation model based on use case (e.g., text, image, audio).</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html" target="_blank" rel="noreferrer noopener">Playground</a></span><span class="def">Allows users to test models interactively before deployment.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html" target="_blank" rel="noreferrer noopener">Knowledge bases</a></span><span class="def">Enable models to retrieve information from internal company data.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html" target="_blank" rel="noreferrer noopener">Agents</a></span><span class="def">Automate workflows by combining model outputs with actions.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html" target="_blank" rel="noreferrer noopener">Guardrails</a></span><span class="def">Built-in rules to enforce safety, compliance, and ethical behavior.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html" target="_blank" rel="noreferrer noopener">Evaluation</a></span><span class="def">Tools to assess model performance and accuracy.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html" target="_blank" rel="noreferrer noopener">Custom models</a></span><span class="def">Option to fine-tune or build models using your own data (requires some code or infrastructure).</span></li>
-  </ul>
-</section>
-
-<section class="domain" aria-labelledby="guidelines-for-responsible-ai">
-  <div class="domain-head">
-    <span class="domain-num" aria-hidden="true">04</span>
-    <h2 id="guidelines-for-responsible-ai">Guidelines for Responsible AI</h2>
-    <span class="weight" title="Exam weight">14%</span>
-  </div>
-  <ul class="terms">
-<li><span class="term">Bias</span><span class="def">Unfair or skewed outcomes due to training data or model design.</span></li>
-<li><span class="term">Fairness</span><span class="def">Ensuring equitable treatment across different user groups.</span></li>
-<li><span class="term">Explainability</span><span class="def">Ability to trace and understand how decisions are made.</span></li>
-<li><span class="term">Transparency</span><span class="def">Clear documentation of model purpose, limitations, and data sources.</span></li>
-<li><span class="term">Privacy</span><span class="def">Protecting sensitive data through masking, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/overview.html" target="_blank" rel="noreferrer noopener">encryption</a>, and access controls.</span></li>
-<li><span class="term">Security</span><span class="def">Using IAM, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/overview.html" target="_blank" rel="noreferrer noopener">encryption</a>, and <a href="https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html" target="_blank" rel="noreferrer noopener">GuardDuty</a> to defend against threats.</span></li>
-<li><span class="term">Governance</span><span class="def">Policies and processes to manage AI use across the organization.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html" target="_blank" rel="noreferrer noopener">Model cards</a></span><span class="def">Standardized documents describing model performance, limitations, and intended use.</span></li>
-<li><span class="term">Data lineage</span><span class="def">Tracking data from source through transformations to ensure traceability and compliance.</span></li>
-  </ul>
-</section>
-
-<section class="domain" aria-labelledby="security-compliance-and-governance">
-  <div class="domain-head">
-    <span class="domain-num" aria-hidden="true">05</span>
-    <h2 id="security-compliance-and-governance">Security, Compliance, and Governance for AI Solutions</h2>
-    <span class="weight" title="Exam weight">14%</span>
-  </div>
-  <ul class="terms">
-<li><span class="term"><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" target="_blank" rel="noreferrer noopener">IAM</a></span><span class="def">Roles, policies, and permissions decide who can invoke models, read data, and manage endpoints. Grant least privilege.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/kms/latest/developerguide/overview.html" target="_blank" rel="noreferrer noopener">Encryption</a></span><span class="def">Protect data at rest with AWS KMS and in transit with TLS.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html" target="_blank" rel="noreferrer noopener">Amazon Macie</a></span><span class="def">Detects and classifies sensitive data, such as PII, in Amazon S3.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html" target="_blank" rel="noreferrer noopener">AWS PrivateLink</a></span><span class="def">Keeps traffic to supported AWS services on the private AWS network instead of the public internet.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/compliance/shared-responsibility-model/" target="_blank" rel="noreferrer noopener">Shared responsibility model</a></span><span class="def">AWS secures the cloud; you secure your data, identities, prompts, and application configuration.</span></li>
-<li><span class="term"><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noreferrer noopener">Prompt injection</a></span><span class="def">Malicious input that tries to override model instructions. Validate input, limit tool access, and use <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html" target="_blank" rel="noreferrer noopener">guardrails</a>.</span></li>
-<li><span class="term">Data lineage</span><span class="def">Tracks data from its source through every transformation so model inputs can be audited and reproduced.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html" target="_blank" rel="noreferrer noopener">SageMaker Model Cards</a></span><span class="def">Standardized records of a model's intended use, performance, and limitations.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html" target="_blank" rel="noreferrer noopener">AWS Config</a></span><span class="def">Tracks resource configuration and compliance. Pair it with <a href="https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html" target="_blank" rel="noreferrer noopener">Amazon Inspector</a> for vulnerability findings.</span></li>
-<li><span class="term"><a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html" target="_blank" rel="noreferrer noopener">AWS Audit Manager</a></span><span class="def">Collects evidence for controls. <a href="https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html" target="_blank" rel="noreferrer noopener">AWS Artifact</a> provides AWS compliance reports.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/premiumsupport/technology/trusted-advisor/" target="_blank" rel="noreferrer noopener">AWS Trusted Advisor</a></span><span class="def">Flags security, cost, performance, and service-limit risks against AWS best practices.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/" target="_blank" rel="noreferrer noopener">Generative AI Security Scoping Matrix</a></span><span class="def">Maps a use case to one of five scopes and the security controls it needs.</span></li>
-<li><span class="term"><a href="https://aws.amazon.com/compliance/" target="_blank" rel="noreferrer noopener">Data governance</a></span><span class="def">Define data lifecycles, logging, residency, retention, and review cadence; map them to <a href="https://aws.amazon.com/compliance/" target="_blank" rel="noreferrer noopener">ISO, SOC</a>, and applicable AI regulations.</span></li>
-  </ul>
-</section>
-    </div>
-  </div>
-
-<section class="review" aria-labelledby="exam-traps">
-  <div class="wrap">
-    <p class="eyebrow">Review</p>
-    <h2 id="exam-traps">Exam traps</h2>
-    <ul class="traps">
-<li>Misidentifying "cross-domain performance" as accuracy alone.</li>
-<li>Assuming all generative AI requires coding (some services like <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html" target="_blank" rel="noreferrer noopener">Bedrock</a> and <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html" target="_blank" rel="noreferrer noopener">JumpStart</a> support zero-code deployment).</li>
-<li>Confusing model <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html" target="_blank" rel="noreferrer noopener">guardrails</a> with data <a href="https://docs.aws.amazon.com/kms/latest/developerguide/overview.html" target="_blank" rel="noreferrer noopener">encryption</a> (guardrails are behavioral; encryption is data protection).</li>
-<li>Overlooking the <a href="https://aws.amazon.com/compliance/shared-responsibility-model/" target="_blank" rel="noreferrer noopener">shared responsibility model</a> (AWS manages cloud security; users manage application-level security).</li>
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">AWS Certification</p>
+    <h1>AWS Exam Cheat Sheets</h1>
+    <p class="deck">One revision page per AWS exam, made in SurfSense from the official exam guides. Each sheet covers the official domains and weights, the key services, exam traps, and drills.</p>
+    <ul class="facts">
+      <li>AI Practitioner (AIF-C01)</li>
+      <li>Cloud Practitioner (CLF-C02)</li>
+      <li>More exams as sheets are made</li>
     </ul>
-    <p class="check">AWS updates the exam guide and service docs. Check the <a href="https://docs.aws.amazon.com/" target="_blank" rel="noreferrer noopener">current AWS documentation</a> before you sit the exam.</p>
-  </div>
-</section>
+    <p class="eyebrow toc-eyebrow">Exams</p>
+    <ul class="toc">
+      <li><a href="aif-c01/"><span class="toc-num">01</span><span class="toc-label">AWS Certified AI Practitioner</span><span class="toc-weight">AIF-C01</span></a></li>
+      <li><a href="clf-c02/"><span class="toc-num">02</span><span class="toc-label">AWS Certified Cloud Practitioner</span><span class="toc-weight">CLF-C02</span></a></li>
+    </ul>
+    <p class="check">New sheets are added here as each exam is covered.</p>
+  </section>
+</div>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p class="footer-note">Public artifact sharing is not live in SurfSense yet. Follow <a href="https://github.com/MODSetter/SurfSense/pull/2502" target="_blank" rel="noreferrer noopener">PR #2502</a>; this page becomes a live, revocable link when it merges.</p>
+    <p class="footer-note">Static exports of SurfSense artifacts. Revocable public links are in SurfSense source (<a href="https://github.com/MODSetter/SurfSense/pull/2502" target="_blank" rel="noreferrer noopener">PR #2502</a>).</p>
     <span class="footer-brand" aria-hidden="true">
       <svg class="wordmark wordmark--small" viewBox="0 0 7768.67 1668.04" aria-hidden="true" focusable="false"><use href="#surfsense-wordmark"/></svg>
     </span>
@@ -586,7 +447,7 @@ h2 {
     const next = current() === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try {
-      localStorage.setItem("surfsense-aif-theme", next);
+      localStorage.setItem("surfsense-hub-theme", next);
     } catch {}
     update();
   });
