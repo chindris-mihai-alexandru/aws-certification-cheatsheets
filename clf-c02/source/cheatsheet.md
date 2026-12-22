@@ -92,6 +92,13 @@
 - **Support Options**: AWS Support includes different levels (Basic, Developer, Business, Enterprise); use AWS Support for troubleshooting and guidance.  
   *Pick when evaluating support needs or incident resolution.*
 
+
+- **Data Transfer Costs**: Incoming transfer is free; outgoing transfer is charged.  
+  *Pick when a question is about egress charges.*
+
+- **Storage Options**: Standard, Glacier, and Deep Archive tiers trade cost against durability and retrieval speed.  
+  *Pick the tier by how rarely the data is read.*
+
 ---
 
 ## Exam Traps (Easy-to-Confuse Pairs)
@@ -112,6 +119,11 @@
   - Elasticity: Ability to scale resources up/down automatically.  
   - High Availability: Design to ensure uptime during failures (e.g., via multi-AZ).  
   *Trap: Questions may use these interchangeably – pick based on definition.*
+
+- **Organizations Billing vs Control**:  
+  - Consolidated Billing: cost isolation across accounts.  
+  - SCPs, Budgets, IAM Roles: governance and access control.  
+  *Trap: billing questions pick Organizations; restriction questions pick SCPs.*
 
 - **S3 Static Website Hosting**: Can host static websites without EC2.  
   *Trap: Questions may imply EC2 is required – pick S3 only.*
@@ -160,3 +172,8 @@
 - **AWS Marketplace**:  
   - Buy and sell software (not for reselling Spot capacity or ordering Direct Connect).  
   *Drill: Avoid confusion with Spot or connectivity services.*
+- **S3 Static Website Hosting**: Can host static websites without EC2.  
+  *Drill: Questions may imply EC2 is required.*
+
+- **RDS Backups and Security Groups**: AWS manages backups; customer manages security groups.  
+  *Drill: Know which side owns each.*

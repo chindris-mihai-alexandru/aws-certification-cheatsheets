@@ -1,6 +1,6 @@
 # CLF-C02 Practice Quiz
 
-**1. Which AWS service provides encrypted storage for CloudTrail logs using AWS KMS?**
+**1. Which AWS service provides encrypted storage for CloudTrail logs using AWS Key Management Service (KMS)?**
 
 - Amazon S3
 - Amazon RDS
@@ -9,83 +9,83 @@
 
 _Answer: AWS Key Management Service (KMS)_
 
-**2. Which EC2 pricing option is best suited for a short, uninterrupted workload such as a 7-hour batch job?**
+**2. When planning for a steady base of EC2 instances with occasional spikes in demand, which pricing option is most appropriate?**
 
-- On-Demand Instances
-- Reserved Instances
-- Spot Instances
 - Savings Plans
+- On-Demand Instances
+- Spot Instances
+- Reserved Instances plus a Spot Fleet
 
-_Answer: On-Demand Instances_
+_Answer: Reserved Instances plus a Spot Fleet_
 
-**3. What is the primary difference between Client VPN and Site-to-Site VPN in AWS?**
+**3. Which of the following best describes the difference between Client VPN and Site-to-Site VPN in AWS?**
 
-- Client VPN is for individual devices, while Site-to-Site VPN connects entire networks
-- Both provide the same level of encryption
-- Client VPN uses encryption, while Site-to-Site is not encrypted
-- Client VPN is faster than Site-to-Site VPN
+- Client VPN supports only Windows; Site-to-Site supports only Linux
+- Client VPN uses public IP addresses; Site-to-Site uses private IP addresses
+- Client VPN is for individual devices; Site-to-Site VPN connects entire networks
+- Client VPN is encrypted; Site-to-Site VPN is not encrypted
 
-_Answer: Client VPN is for individual devices, while Site-to-Site VPN connects entire networks_
+_Answer: Client VPN is for individual devices; Site-to-Site VPN connects entire networks_
 
-**4. Which AWS service enables private, dedicated network connections from an on-premises location to AWS without using public internet?**
-
-- AWS Direct Connect
-- AWS VPN
-- AWS Global Accelerator
-- Amazon CloudFront
-
-_Answer: AWS Direct Connect_
-
-**5. Which of the following is a true statement about AWS Direct Connect and encryption?**
-
-- AWS Direct Connect is not private and uses public internet
-- AWS Direct Connect uses the same encryption as Site-to-Site VPN
-- AWS Direct Connect is encrypted by default
-- AWS Direct Connect is private but not encrypted
-
-_Answer: AWS Direct Connect is private but not encrypted_
-
-**6. Which AWS service is used to migrate databases from on-premises to AWS?**
+**4. Which AWS service is used to migrate databases from on-premises to AWS?**
 
 - AWS Migration Evaluator
-- AWS Migration Hub
+- AWS Application Migration Service (MGN)
 - AWS Database Migration Service (DMS)
-- AWS Schema Conversion Tool (SCT)
+- AWS DataSync
 
 _Answer: AWS Database Migration Service (DMS)_
 
-**7. Which service is used to migrate entire on-premises servers to AWS?**
+**5. Which of the following statements about AWS shared responsibility model is true?**
 
-- AWS Application Migration Service
-- AWS Migration Hub
-- AWS SCT
-- AWS DMS
+- AWS is responsible for patching the guest operating system
+- AWS is responsible for the entire system, including the application layer
+- The customer is responsible for AWS infrastructure patches
+- The customer is responsible for configuring firewalls and security groups
 
-_Answer: AWS Migration Hub_
+_Answer: The customer is responsible for configuring firewalls and security groups_
 
-**8. Which AWS service provides fully managed relational database services, reducing the need for customer-managed patching and administration?**
+**6. Which of the following best describes the difference between elasticity and high availability in AWS?**
 
-- Amazon RDS
-- Amazon Aurora
-- Amazon ElastiCache
-- Amazon DynamoDB
+- Elasticity and high availability are the same concept
+- Elasticity ensures data replication; high availability ensures cost savings
+- Elasticity refers to scaling resources up or down; high availability refers to ensuring uptime through redundancy
+- Elasticity is about geographic distribution; high availability is about load balancing
 
-_Answer: Amazon RDS_
+_Answer: Elasticity refers to scaling resources up or down; high availability refers to ensuring uptime through redundancy_
 
-**9. Which of the following is a correct statement about AWS shared responsibility model?**
+**7. Which AWS service allows static website hosting directly in S3 without requiring EC2?**
 
-- The customer is responsible for AWS infrastructure security
-- AWS is responsible for security of the cloud, and the customer is responsible for security in the cloud
-- AWS is responsible for the security of data at rest and in transit
-- AWS manages all security including the operating system of customer workloads
-
-_Answer: AWS is responsible for security of the cloud, and the customer is responsible for security in the cloud_
-
-**10. Which AWS service allows a customer to host a static website on S3 without using EC2?**
-
-- Amazon S3 Static Website Hosting
-- Amazon EC2
-- Amazon Route 53
 - Amazon CloudFront
+- Amazon Route 53
+- Amazon S3
+- Amazon Elastic Beanstalk
 
-_Answer: Amazon S3 Static Website Hosting_
+_Answer: Amazon S3_
+
+**8. Which of the following statements about RDS backups and security groups is accurate?**
+
+- RDS backups and security groups are managed by the instance OS
+- RDS backups are AWS-managed; RDS security groups are customer-managed
+- RDS backups are customer-managed; RDS security groups are AWS-managed
+- Both RDS backups and security groups are AWS-managed
+
+_Answer: RDS backups are AWS-managed; RDS security groups are customer-managed_
+
+**9. Which AWS service is used to convert database schemas from one format to another?**
+
+- AWS Database Migration Service (DMS)
+- AWS Server Migration Service
+- AWS Application Migration Service (MGN)
+- AWS Schema Conversion Tool (SCT)
+
+_Answer: AWS Schema Conversion Tool (SCT)_
+
+**10. Which of the following is true about AWS Marketplace?**
+
+- AWS Marketplace is a platform to buy and sell software, not to resell Spot capacity or order Direct Connect
+- AWS Marketplace provides access to Direct Connect connections
+- AWS Marketplace allows users to resell Spot capacity directly to customers
+- AWS Marketplace allows users to order on-demand instances with discounts
+
+_Answer: AWS Marketplace is a platform to buy and sell software, not to resell Spot capacity or order Direct Connect_
