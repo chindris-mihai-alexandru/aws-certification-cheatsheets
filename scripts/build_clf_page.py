@@ -44,6 +44,7 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .podcast-note { color: var(--muted); font-size: .9rem; max-width: 52rem; }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.review + .domain { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
 .review { width: 100vw; margin-left: calc(50% - 50vw); }
