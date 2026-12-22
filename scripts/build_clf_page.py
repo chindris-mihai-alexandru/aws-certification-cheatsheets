@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Build the CLF-C02 static page from the SurfSense artifacts + the AIF page shell."""
+import html
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+AIF = (HERE / "aif-c01" / "index.html").read_text()
+SITE = HERE / "clf-c02"
+SITE.mkdir(exist_ok=True)
+
+def grab(pattern, src, label):
+    m = re.search(pattern, src, re.S)
+    assert m, label
+    return m.group(0)
+
+style = grab(r"<style>(@font-face.*?)</style>", AIF, "style")
+svg_defs = grab(r'<svg width="0".*?</svg>', AIF, "svg defs")
+header = grab(r'<header class="site-header">.*?</header>', AIF, "header")
+footer = grab(r'<footer class="site-footer">.*?</footer>', AIF, "footer")
+toggle_script = grab(r"<script>\n\(\(\) => \{\n  const root.*?</script>", AIF, "toggle script")
+
+footer_note = (
+    'Static export of a SurfSense artifact. Revocable public links are in SurfSense '
+    'source (<a href="https://github.com/MODSetter/SurfSense/pull/2502" target="_blank" '
+    'rel="noreferrer noopener">PR #2502</a>); this page is the shareable copy.'
+)
+footer = re.sub(r'<p class="footer-note">.*?</p>', f'<p class="footer-note">{footer_note}</p>', footer, flags=re.S)
+toggle_script = toggle_script.replace("surfsense-aif-theme", "surfsense-clf-theme")
+
+EXTRA_CSS = """
+.cards, .quizlist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.cards li, .quizlist li { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.card-q, .quiz-q { margin: 0; font-weight: 600; font-size: .95rem; line-height: 1.45; }
+.cards p, .quizlist p { margin: .5rem 0 0; }
+details { margin-top: .5rem; }
+summary { cursor: pointer; font-size: .8rem; color: var(--muted); width: fit-content; }
+summary:hover { color: var(--ink); }
+details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width: 52rem; }
+.options { margin: .5rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; }
+.options li { padding: .15rem 0; border: 0; }
+.options li::before { content: "– "; color: var(--border-strong); }
+audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
+.podcast-note { color: var(--muted); font-size: .9rem; max-width: 52rem; }
+@media print { details:not([open]) > :not(summary) { display: block; } }
+.domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+"""
+style = style.replace("</style>", EXTRA_CSS + "</style>")
+
+# ---------- parse cheat sheet ----------
+md = (HERE / "clf-c02" / "source" / "cheatsheet.md").read_text()
+sections = {}
+current = None
+item = None
+for line in md.splitlines():
+    h = re.match(r"## (.+)", line)
+    if h:
+        current = h.group(1).strip()
+        sections[current] = []
+        item = None
+        continue
+    if current is None or line.strip() in ("", "---"):
+        continue
+    top = re.match(r"- \*\*(.+?)\*\*:? ?(.*)", line)
+    sub = re.match(r"\s+- \*\*(.+?)\*\*:? ?(.*)", line)
+    sub2 = re.match(r"\s+- ([A-Z][^:*]+?): (.*)", line)
+    pick = re.match(r"\s+\*(.+)\*", line)
+    if top:
+        item = {"name": top.group(1).strip(), "text": top.group(2).strip(), "pick": "", "subs": []}
+        sections[current].append(item)
+    elif sub and item is not None:
+        item["subs"].append({"name": sub.group(1).strip(), "text": sub.group(2).strip(), "pick": ""})
+    elif sub2 and item is not None:
+        item["subs"].append({"name": sub2.group(1).strip(), "text": sub2.group(2).strip(), "pick": ""})
+    elif pick and item is not None:
+        target = item["subs"][-1] if item["subs"] and item["subs"][-1]["pick"] == "" and item["subs"][-1]["text"] else item
+        if target["text"] and target is not item:
+            target["pick"] = pick.group(1).strip()
+        else:
+            item["pick"] = pick.group(1).strip()
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+def term_li(name, text, pick):
+    chunks = []
+    if text:
+        chunks.append(text)
+    if pick:
+        chunks.append(f'<em>{esc(pick)}</em>' if not pick.startswith(("Pick", "Drill", "Trap")) else esc(pick))
+    body = " ".join(chunks)
+    return f'<li><span class="term">{esc(name)}</span><span class="def">{body}</span></li>'
+
+def domain_terms(section_title):
+    out = []
+    for it in sections[section_title]:
+        if it["subs"]:
+            for s in it["subs"]:
+                out.append(term_li(s["name"], s["text"], s["pick"]))
+        else:
+            out.append(term_li(it["name"], it["text"], it["pick"]))
+    return "\n".join(out)
+
+def slug(title):
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+DOMAINS = [
+    ("01", "Cloud Concepts", "24%", "Cloud Concepts (24%)"),
+    ("02", "Security and Compliance", "30%", "Security and Compliance (30%)"),
+    ("03", "Cloud Technology and Services", "34%", "Cloud Technology and Services (34%)"),
+    ("04", "Billing, Pricing, and Support", "12%", "Billing, Pricing, and Support (12%)"),
+]
+
+toc_rows = "".join(
+    f'<li><a href="#{slug(label)}"><span class="toc-num">{num}</span>'
+    f'<span class="toc-label">{label}</span><span class="toc-weight">{weight}</span></a></li>'
+    for num, label, weight, _ in DOMAINS
+)
+toc_rows += (
+    '<li><a href="#exam-traps"><span class="toc-num">05</span><span class="toc-label">Exam traps</span><span class="toc-weight">Confusable pairs</span></a></li>'
+    '<li><a href="#weak-topic-drills"><span class="toc-num">06</span><span class="toc-label">Weak-topic drills</span><span class="toc-weight">My gaps</span></a></li>'
+    '<li><a href="#flashcards"><span class="toc-num">07</span><span class="toc-label">Flashcards</span><span class="toc-weight">20 cards</span></a></li>'
+    '<li><a href="#practice-quiz"><span class="toc-num">08</span><span class="toc-label">Practice quiz</span><span class="toc-weight">10 questions</span></a></li>'
+    '<li><a href="#podcast"><span class="toc-num">09</span><span class="toc-label">Podcast</span><span class="toc-weight">6 min</span></a></li>'
+)
+
+domains_html = ""
+for num, label, weight, key in DOMAINS:
+    domains_html += f"""
+    <section class="domain" aria-labelledby="{slug(label)}">
+      <div class="domain-head">
+        <span class="domain-num">{num}</span>
+        <h2 id="{slug(label)}">{label}</h2>
+        <span class="weight">{weight}</span>
+      </div>
+      <ul class="terms">
+{domain_terms(key)}
+      </ul>
+    </section>"""
+
+# traps
+trap_items = []
+for it in sections["Exam Traps (Easy-to-Confuse Pairs)"]:
+    parts = []
+    for s in it["subs"]:
+        parts.append(f'{esc(s["name"])}: {esc(s["text"])}')
+    lead = esc(it["name"]) + (": " if it["text"] == "" else f": {esc(it['text'])}")
+    body = " ".join(filter(None, [lead.strip(), *parts]))
+    if it["pick"]:
+        body += f' <em>{esc(it["pick"])}</em>'
+    trap_items.append(f"<li><strong>{body}</strong></li>" if False else f"<li>{body}</li>")
+traps_html = "\n".join(trap_items)
+
+# drills as a domain section
+drills_html = f"""
+    <section class="domain" aria-labelledby="weak-topic-drills">
+      <div class="domain-head">
+        <span class="domain-num">06</span>
+        <h2 id="weak-topic-drills">Weak-topic drills</h2>
+        <span class="weight">From Skill Builder gaps</span>
+      </div>
+      <ul class="terms">
+{domain_terms("My Weak Topics (Drill Areas)")}
+      </ul>
+    </section>"""
+
+# flashcards
+fc_md = (HERE / "clf-c02" / "source" / "flashcards.md").read_text()
+fc = re.findall(r"\*\*(\d+)\. (.*?)\*\*\n\n(.*?)(?=\n\n\*\*\d+\.|\Z)", fc_md, re.S)
+fc = [(n, q.strip(), a.strip().replace("\n", " ")) for n, q, a in fc]
+# correction: Beanstalk does manage the platform underneath
+fc = [(n, q, a.replace("It does not manage the underlying OS or network configuration.",
+                       "The platform underneath is managed for you.")) for n, q, a in fc]
+cards_html = "\n".join(
+    f'<li><p class="card-q">{n}. {esc(q)}</p>'
+    f'<details><summary>Answer</summary><p>{esc(a)}</p></details></li>'
+    for n, q, a in fc
+)
+
+# quiz
+qz_md = (HERE / "clf-c02" / "source" / "quiz.md").read_text()
+quiz = re.findall(r"\*\*(\d+)\. ([^\n]*)\*\*\n\n((?:- [^\n]*\n)+)\n_Answer: ([^\n]*?)_(?:\n|\Z)", qz_md)
+quiz_items = []
+for n, q, opts, ans in quiz:
+    opts = [o[2:].strip() for o in opts.strip().splitlines()]
+    if n == "7":  # correction: MGN, not Migration Hub, migrates servers
+        ans = "AWS Application Migration Service (MGN)"
+    opts_html = "".join(f"<li>{esc(o)}</li>" for o in opts)
+    quiz_items.append(
+        f'<li><p class="quiz-q">{n}. {esc(q.strip())}</p>'
+        f'<ul class="options">{opts_html}</ul>'
+        f'<details><summary>Answer</summary><p>{esc(ans.strip())}</p></details></li>'
+    )
+quiz_html = "\n".join(quiz_items)
+
+PAGE = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<title>AWS Certified Cloud Practitioner CLF-C02 Cheat Sheet</title>
+<meta name="description" content="CLF-C02 cheat sheet: the four exam domains, key AWS services, exam traps, weak-topic drills, flashcards, a practice quiz, and a podcast.">
+<meta property="og:title" content="AWS Certified Cloud Practitioner CLF-C02 Cheat Sheet">
+<meta property="og:description" content="The four CLF-C02 exam domains, key AWS services, and the traps to watch for.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/clf-c02/">
+<meta property="og:site_name" content="SurfSense">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AWS Certified Cloud Practitioner CLF-C02 Cheat Sheet">
+<meta name="twitter:description" content="The four CLF-C02 exam domains, key AWS services, and the traps to watch for.">
+<link rel="canonical" href="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/clf-c02/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>
+(() => {{
+  try {{
+    const theme = localStorage.getItem("surfsense-clf-theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  }} catch {{}}
+}})();
+</script>
+<noscript><style>.theme-toggle, #print-button {{ display: none; }}</style></noscript>
+{style}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{svg_defs}
+{header}
+<main id="main">
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><a href="../">All AWS exams</a></p>
+    <p class="eyebrow">AWS Certified Cloud Practitioner · CLF-C02</p>
+    <h1>CLF-C02 Cheat Sheet</h1>
+    <p class="deck">The four exam domains with their weights, the service picked for each job, the pairs the exam uses to catch you out, drills for weak topics, flashcards, a practice quiz, and a six-minute podcast. Based on the <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noreferrer noopener">official CLF-C02 exam guide</a>.</p>
+    <ul class="facts">
+      <li>50 scored + 15 unscored questions</li>
+      <li>Pass 700 / 1000</li>
+      <li>Compensatory scoring</li>
+      <li>Official guide, 2026</li>
+    </ul>
+    <p class="eyebrow toc-eyebrow">On this page</p>
+    <ul class="toc">
+{toc_rows}
+    </ul>
+  </section>
+  <div class="domains">
+{domains_html}
+    <section class="review" aria-labelledby="exam-traps">
+      <h2 id="exam-traps">Exam traps</h2>
+      <ul class="traps">
+{traps_html}
+      </ul>
+      <p class="check">When two options look right, the deciding word is usually in the question: <em>laptop</em>, <em>encrypted</em>, <em>7 hours</em>, <em>without EC2</em>.</p>
+    </section>
+{drills_html}
+    <section class="domain" aria-labelledby="flashcards">
+      <div class="domain-head">
+        <span class="domain-num">07</span>
+        <h2 id="flashcards">Flashcards</h2>
+        <span class="weight">20 cards</span>
+      </div>
+      <ol class="cards">
+{cards_html}
+      </ol>
+    </section>
+    <section class="domain" aria-labelledby="practice-quiz">
+      <div class="domain-head">
+        <span class="domain-num">08</span>
+        <h2 id="practice-quiz">Practice quiz</h2>
+        <span class="weight">10 questions</span>
+      </div>
+      <ol class="quizlist">
+{quiz_html}
+      </ol>
+    </section>
+    <section class="domain" aria-labelledby="podcast">
+      <div class="domain-head">
+        <span class="domain-num">09</span>
+        <h2 id="podcast">Podcast</h2>
+        <span class="weight">6 min</span>
+      </div>
+      <p class="podcast-note">CLF-C02 Weak Spot Drills: a two-host walk-through of the weak topics — EC2 pricing, VPNs, Direct Connect, KMS, Organizations, migration services, shared responsibility, and Marketplace.</p>
+      <audio controls preload="metadata" src="clf-c02-weak-spot-drills.mp3">
+        Your browser does not support audio playback. <a href="clf-c02-weak-spot-drills.mp3">Download the MP3</a>.
+      </audio>
+    </section>
+  </div>
+</div>
+</main>
+{footer}
+{toggle_script}
+</body>
+</html>
+"""
+
+(SITE / "index.html").write_text(PAGE)
+# The podcast MP3 already sits in clf-c02/; this script only rewrites index.html.
+
+terms = PAGE.count('class="term"')
+print(f"index.html bytes={len(PAGE)} terms={terms} flashcards={len(fc)} quiz={len(quiz)} traps={len(trap_items)}")
