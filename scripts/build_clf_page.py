@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the CLF-C02 static page from the SurfSense artifacts + the AIF page shell."""
 import html
+import json
 import re
 from pathlib import Path
 
@@ -44,6 +45,11 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .podcast-note { color: var(--muted); font-size: .9rem; max-width: 52rem; }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.res-intro { color: var(--muted); max-width: 52rem; margin: 0 0 .5rem; }
+.res-group h3 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .25rem; }
+.res-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.res-links li { border-bottom: 1px solid var(--border); padding: .6rem 0; }
+.res-note { display: block; margin-top: .15rem; font-size: .85rem; color: var(--muted); }
 """
 style = style.replace("</style>", EXTRA_CSS + "</style>")
 
@@ -122,6 +128,7 @@ toc_rows += (
     '<li><a href="#flashcards"><span class="toc-num">07</span><span class="toc-label">Flashcards</span><span class="toc-weight">20 cards</span></a></li>'
     '<li><a href="#practice-quiz"><span class="toc-num">08</span><span class="toc-label">Practice quiz</span><span class="toc-weight">10 questions</span></a></li>'
     '<li><a href="#podcast"><span class="toc-num">09</span><span class="toc-label">Podcast</span><span class="toc-weight">6 min</span></a></li>'
+    '<li><a href="#resources-used-to-prep"><span class="toc-num">10</span><span class="toc-label">Resources used to prep</span><span class="toc-weight">Prep links</span></a></li>'
 )
 
 domains_html = ""
@@ -193,6 +200,28 @@ for n, q, opts, ans in quiz:
     )
 quiz_html = "\n".join(quiz_items)
 
+toc_rows = toc_rows.replace("20 cards", f"{len(fc)} cards").replace("10 questions", f"{len(quiz)} questions")
+
+RES = json.loads((HERE / "resources.json").read_text())["clf-c02"]
+def res_group(g):
+    items = "".join(
+        f'<li><a href="{esc(l["url"])}" target="_blank" rel="noreferrer noopener">{esc(l["label"])}</a>'
+        + (f'<span class="res-note">{esc(l["note"])}</span>' if l.get("note") else "") + "</li>"
+        for l in g["links"]
+    )
+    return f'<div class="res-group"><h3>{esc(g["title"])}</h3><ul class="res-links">{items}</ul></div>'
+
+resources_html = f"""
+    <section class="domain" aria-labelledby="resources-used-to-prep">
+      <div class="domain-head">
+        <span class="domain-num">10</span>
+        <h2 id="resources-used-to-prep">Resources used to prep</h2>
+        <span class="weight">Prep links</span>
+      </div>
+      <p class="res-intro">{esc(RES["intro"])}</p>
+      {''.join(res_group(g) for g in RES["groups"])}
+    </section>"""
+
 PAGE = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -235,7 +264,7 @@ PAGE = f"""<!doctype html>
     <p class="eyebrow"><a href="../">All AWS exams</a></p>
     <p class="eyebrow">AWS Certified Cloud Practitioner · CLF-C02</p>
     <h1>CLF-C02 Cheat Sheet</h1>
-    <p class="deck">The four exam domains with their weights, the service picked for each job, the pairs the exam uses to catch you out, drills for weak topics, flashcards, a practice quiz, and a six-minute podcast. Based on the <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noreferrer noopener">official CLF-C02 exam guide</a>.</p>
+    <p class="deck">Built from the <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noreferrer noopener">official CLF-C02 exam guide</a>. It covers the four exam domains and their weights, which service to pick for each job, the confusable pairs the exam loves to test, drills for weak topics, flashcards, a practice quiz, and a six-minute podcast.</p>
     <ul class="facts">
       <li>50 scored + 15 unscored questions</li>
       <li>Pass 700 / 1000</li>
@@ -261,7 +290,7 @@ PAGE = f"""<!doctype html>
       <div class="domain-head">
         <span class="domain-num">07</span>
         <h2 id="flashcards">Flashcards</h2>
-        <span class="weight">20 cards</span>
+        <span class="weight">{len(fc)} cards</span>
       </div>
       <ol class="cards">
 {cards_html}
@@ -271,7 +300,7 @@ PAGE = f"""<!doctype html>
       <div class="domain-head">
         <span class="domain-num">08</span>
         <h2 id="practice-quiz">Practice quiz</h2>
-        <span class="weight">10 questions</span>
+        <span class="weight">{len(quiz)} questions</span>
       </div>
       <ol class="quizlist">
 {quiz_html}
@@ -288,6 +317,7 @@ PAGE = f"""<!doctype html>
         Your browser does not support audio playback. <a href="clf-c02-weak-spot-drills.mp3">Download the MP3</a>.
       </audio>
     </section>
+{resources_html}
   </div>
 </div>
 </main>

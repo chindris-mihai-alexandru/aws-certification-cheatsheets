@@ -1,0 +1,79 @@
+{
+  "aif-c01": {
+    "intro": "I used the following resources to prepare for this exam. The Exam Prep plan and the AI Practitioner learning plan were the main components of my preparation. I also found the practice exams very helpful, and I completed them twice under timed conditions.",
+    "groups": [
+      {
+        "title": "Courses and practice exams",
+        "links": [
+          { "label": "LinkedIn Learning: AWS Certified AI Practitioner (AIF-C01) Cert Prep", "url": "https://www.linkedin.com/learning/aws-certified-ai-practitioner-aif-c01-cert-prep/aws-certified-ai-practitioner-aif-c01-introduction?u=93946321" },
+          { "label": "LinkedIn Learning practice exam 1 (AIF-C01)", "url": "https://www.linkedin.com/learning-login/share?account=93946321&forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fpractice-exam-1-for-aws-certified-ai-practitioner-aif-c01%3Ftrk%3Dshare_ent_url%26shareId%3Dpn2JFMsCTjqV%252BoBF2mgbFA%253D%253D" },
+          { "label": "LinkedIn Learning practice exam 2 (AIF-C01)", "url": "https://www.linkedin.com/learning-login/share?account=93946321&forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fpractice-exam-2-for-aws-certified-ai-practitioner-aif-c01%3Ftrk%3Dshare_ent_url%26shareId%3DbL%252FnU0p0R36gLiX6rTbAgA%253D%253D" }
+        ]
+      },
+      {
+        "title": "AWS Skill Builder plans and courses",
+        "links": [
+          { "label": "Exam Prep Plan: AWS Certified AI Practitioner (AIF-C01)", "url": "https://skillbuilder.aws/learning-plan/3NRN71QZR2/exam-prep-plan-aws-certified-ai-practitioner-aifc01--english/FBV4STG94B" },
+          { "label": "AWS Artificial Intelligence Practitioner learning plan", "url": "https://skillbuilder.aws/learning-plan/G8ENMJ5QBE/aws-artificial-intelligence-practitioner-learning-plan/SU2A1EJM1A" },
+          { "label": "SimuLearn: AI Practitioner", "url": "https://skillbuilder.aws/learning-plan/3HCD821CNZ/aws-simulearn-ai-practitioner/BFKGA5VM8H" },
+          { "label": "Cloud Quest: Generative AI Practitioner", "url": "https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest-generative-ai-practitioner/26A81MG83" },
+          { "label": "Exam Booster: AI Practitioner", "url": "https://skillbuilder.aws/learn/CVPY3HT2VB/aws-exam-booster-ai-practitioner/8Y876GH3KA" },
+          { "label": "AI Practitioner PowerHour (Skill Builder plan)", "url": "https://skillbuilder.aws/learning-plan/3XXZRN526H/aws-ai-practitioner-power-hour/JFCCCUEZW9" }
+        ]
+      },
+      {
+        "title": "Video series",
+        "links": [
+          { "label": "AI Practitioner PowerHour series (Twitch)", "url": "https://www.twitch.tv/collections/hraRz7zD8hdCBw", "note": "Also available on AWS Skill Builder." },
+          { "label": "Matthew Purcell short lessons (TikTok)", "url": "https://www.tiktok.com/@matthewpurcell.au", "note": "Also available as a YouTube playlist." },
+          { "label": "The same lessons on YouTube (playlist)", "url": "https://www.youtube.com/playlist?list=PLgCcPWUJXIdVmjrc_I-DTrA2-LL2ff1zh" }
+        ]
+      },
+      {
+        "title": "Practice tool and notebook",
+        "links": [
+          { "label": "PartyRock: AWS Certified AI Practitioner (AIF-C01) Question Generator", "url": "https://partyrock.aws/u/brooke/X7y8QHCYX/AWS-Certified-AI-Practitioner-(AIF-C01)-Question-Generator/snapshot/NCVtrJK-u?linkId=744922648" },
+          { "label": "Demo of the question generator (TikTok)", "url": "https://www.tiktok.com/@amazonwebservices/video/7536245375099817271" },
+          { "label": "Google Notebook cheatsheet", "url": "https://notebook.google.com/notebook/9db723f5-c789-40bf-ab89-7e15e17b16fb" }
+        ]
+      }
+    ]
+  },
+  "clf-c02": {
+    "intro": "I used the following materials to prepare for this exam. Start with the Exam Prep plan for a clear path, then use the rest wherever you feel unsure.",
+    "groups": [
+      {
+        "title": "AWS Skill Builder plans and courses",
+        "links": [
+          { "label": "Exam Prep Plan: AWS Certified Cloud Practitioner (CLF-C02)", "url": "https://skillbuilder.aws/learning-plan/8UUCEZGNX4/exam-prep-plan-aws-certified-cloud-practitioner-clfc02--english/1J2VTQSGU2" },
+          { "label": "Cloud Practitioner PowerHour (Skill Builder plan)", "url": "https://skillbuilder.aws/learning-plan/6QUDZMK588/aws-cloud-practitioner-power-hour/W2DNJ5H72M" },
+          { "label": "AWS Technical Essentials", "url": "https://skillbuilder.aws/learn/K8C2FNZM6X/aws-technical-essentials/N7Q3SXQCDY?c=ai&p=cert&z=4" },
+          { "label": "Introduction to Generative AI: Art of the Possible", "url": "https://skillbuilder.aws/learn/ZEVZZ1D4AS/introduction-to-generative-ai--art-of-the-possible/Y7MTGJCW1U" },
+          { "label": "Deep Dive: AWS Identity and Access Management (IAM)", "url": "https://skillbuilder.aws/learn/525X5QYY33/deep-dive-with-security-aws-identity-and-access-management-iam/EJR97RFJZ3" },
+          { "label": "Cloud Quest: Cloud Practitioner", "url": "https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT" },
+          { "label": "SimuLearn: Cloud Practitioner", "url": "https://skillbuilder.aws/learning-plan/EKHCUEWUUC/aws-simulearn-cloud-practitioner/1UQVR262ZB" },
+          { "label": "AWS Cloud for Absolute Beginners", "url": "https://skillbuilder.aws/learn/2CCW2RKUFW/aws-cloud-for-absolute-beginners/TXVJYZM8XK" },
+          { "label": "Meeting Simulator: Cloud Practitioner", "url": "https://skillbuilder.aws/learning-plan/S2P3JQMB6E/meeting-simulator-cloud-practitioner/8NBFQ998DS" },
+          { "label": "AWS Skill Builder course (RBXJ9CCMUB)", "url": "https://skillbuilder.aws/learn/RBXJ9CCMUB/" },
+          { "label": "AWS Skill Builder course (4FS9VBD8H3)", "url": "https://skillbuilder.aws/learn/4FS9VBD8H3/" },
+          { "label": "AWS Skill Builder course (WJ8EVZVAJZ)", "url": "https://skillbuilder.aws/learn/WJ8EVZVAJZ/" },
+          { "label": "AWS Skill Builder course (RFMW1U22T3)", "url": "https://skillbuilder.aws/learn/RFMW1U22T3/" }
+        ]
+      },
+      {
+        "title": "Courses and video",
+        "links": [
+          { "label": "LinkedIn Learning: AWS Certified Cloud Practitioner (CLF-C02) Cert Prep", "url": "https://www.linkedin.com/learning/aws-certified-cloud-practitioner-clf-c02-cert-prep/how-did-we-get-in-the-cloud" },
+          { "label": "Cloud Practitioner PowerHour series (Twitch)", "url": "https://www.twitch.tv/collections/gpl3TDgScRezrA?filter=collections", "note": "Also available on AWS Skill Builder." },
+          { "label": "AWSemo Day session (YouTube)", "url": "https://youtu.be/0KSGJMfzcZ8" }
+        ]
+      },
+      {
+        "title": "Practice tool",
+        "links": [
+          { "label": "PartyRock: AWS Certification Exam Practice Tool", "url": "https://partyrock.aws/u/viktoria/x90SK1xu4/AWS-Certification-Exam-Practice-Tool" }
+        ]
+      }
+    ]
+  }
+}
