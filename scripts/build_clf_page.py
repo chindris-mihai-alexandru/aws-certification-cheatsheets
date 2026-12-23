@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from hero_art import hero_svg, puffs_svg
+from hero_art import cloud_svg, hero_svg
 
 HERE = Path(__file__).resolve().parents[1]
 AIF = (HERE / "aif-c01" / "index.html").read_text()
@@ -311,7 +311,7 @@ PAGE = f"""<!doctype html>
   <div class="domains">
 {domains_html}
     <section class="review" aria-labelledby="exam-traps">
-      <span class="band-art" aria-hidden="true">{puffs_svg()}</span>
+      <span class="band-art" aria-hidden="true">{cloud_svg()}</span>
       <div class="wrap">
         <p class="eyebrow">Review</p>
         <h2 id="exam-traps">Exam traps</h2>

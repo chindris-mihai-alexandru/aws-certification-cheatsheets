@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-from hero_art import footer_svg, hero_svg, puffs_svg
+from hero_art import cloud_svg, footer_svg, hero_svg
 
 HERE = Path(__file__).resolve().parents[1]
 PAGE = HERE / "aif-c01" / "index.html"
@@ -99,6 +99,8 @@ if "hero-art" not in page:
     j = _main_style_end(page)
     page = page[:j] + ART_CSS + page[j:]
     page = page.replace('<section class="hero">', '<section class="hero">\n    ' + hero_svg("aif-c01"), 1)
+else:
+    page = re.sub(r'<svg class="hero-art".*?</svg>', lambda m: hero_svg("aif-c01"), page, count=1, flags=re.S)
 
 FOOTER_BAND_CSS = """
 .footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: 1.25rem; }
@@ -113,12 +115,20 @@ FOOTER_BAND_CSS = """
 if ".footer-art" not in page:
     j = _main_style_end(page)
     page = page[:j] + FOOTER_BAND_CSS + page[j:]
-if 'class="footer-art"' not in page:
+if 'class="footer-art"' in page:
+    page = re.sub(r'<div class="footer-art"[^>]*>.*?</div>',
+                  lambda m: '<div class="footer-art" aria-hidden="true">' + footer_svg() + "</div>",
+                  page, count=1, flags=re.S)
+else:
     page = page.replace('<footer class="site-footer">',
                         '<footer class="site-footer">\n  <div class="footer-art" aria-hidden="true">' + footer_svg() + "</div>", 1)
-if 'class="band-art"' not in page:
+if 'class="band-art"' in page:
+    page = re.sub(r'<span class="band-art"[^>]*>.*?</span>',
+                  lambda m: '<span class="band-art" aria-hidden="true">' + cloud_svg() + "</span>",
+                  page, count=1, flags=re.S)
+else:
     page = page.replace('<section class="review" aria-labelledby="exam-traps">',
-                        '<section class="review" aria-labelledby="exam-traps">\n  <span class="band-art" aria-hidden="true">' + puffs_svg() + "</span>", 1)
+                        '<section class="review" aria-labelledby="exam-traps">\n  <span class="band-art" aria-hidden="true">' + cloud_svg() + "</span>", 1)
 
 TOC_ROW = ('<li><a href="#resources-used-to-prep"><span class="toc-num">06</span>'
            '<span class="toc-label">Resources used to prep</span>'
