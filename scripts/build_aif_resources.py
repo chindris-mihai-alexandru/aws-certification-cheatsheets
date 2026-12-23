@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 from hero_art import cloud_svg, footer_svg, hero_svg
+from transcript import transcript_html
 
 HERE = Path(__file__).resolve().parents[1]
 PAGE = HERE / "aif-c01" / "index.html"
@@ -23,10 +24,6 @@ DECK = (
     '<a href="https://d1.awsstatic.com/training-and-certification/docs-ai-practitioner/'
     'AWS-Certified-AI-Practitioner_Exam-Guide.pdf" target="_blank" rel="noreferrer noopener">'
     'official AIF-C01 exam guide</a>.'
-)
-FOOTER_NOTE = (
-    'Made with <a href="https://www.surfsense.com" target="_blank" '
-    'rel="noreferrer noopener">SurfSense</a>.'
 )
 RES_CSS = """
 .res-intro { color: var(--muted); max-width: 52rem; margin: 0 0 .5rem; }
@@ -63,8 +60,12 @@ page = PAGE.read_text()
 
 page, n = re.subn(r'<p class="deck">.*?</p>', f'<p class="deck">{DECK}</p>', page, count=1, flags=re.S)
 assert n == 1, "deck not found"
-page, n = re.subn(r'<p class="footer-note">.*?</p>', f'<p class="footer-note">{FOOTER_NOTE}</p>', page, count=1, flags=re.S)
-assert n == 1, "footer note not found"
+# No footer credit line: the header wordmark is the brand presence and the
+# cloud strip alone closes the footer. Drop the note row, its CSS, and noindex
+# (the site is meant to be findable and shareable).
+page = re.sub(r'\s*<div class="wrap footer-inner">.*?</div>', "", page, flags=re.S)
+page = re.sub(r"\.(footer-inner|footer-note|wordmark--small)\s*\{[^}]*\}\n?", "", page)
+page = re.sub(r'[^\n]*<meta name="robots"[^>]*>\n?', "", page)
 # One brand credit per page region: the header wordmark is the identity, the
 # footer note is the credit. The duplicate footer logo span is dropped.
 page = re.sub(r'\s*<span class="footer-brand"[^>]*>.*?</span>', "", page, flags=re.S)
@@ -259,10 +260,16 @@ if mp3_path.exists():
     inner = ('<p class="podcast-note">A two-host walk-through of the five AIF-C01 domains and the pairs the exam loves to test.</p>'
              '<audio controls preload="metadata" src="aif-c01-podcast.mp3">'
              'Your browser does not support audio playback. <a href="aif-c01-podcast.mp3">Download the MP3</a>.</audio>')
+    long_md = HERE / "aif-c01" / "source" / "podcast-long.md"
+    if long_md.exists():
+        inner += transcript_html(long_md.read_text())
     if (HERE / "aif-c01" / "aif-c01-podcast-short.mp3").exists():
+        short_md = HERE / "aif-c01" / "source" / "podcast-short.md"
+        short_t = transcript_html(short_md.read_text()) if short_md.exists() else ""
         inner += ('<details class="podcast-short"><summary>Short version (about 3 minutes)</summary>'
                   '<audio controls preload="metadata" src="aif-c01-podcast-short.mp3">'
-                  'Your browser does not support audio playback. <a href="aif-c01-podcast-short.mp3">Download the MP3</a>.</audio></details>')
+                  'Your browser does not support audio playback. <a href="aif-c01-podcast-short.mp3">Download the MP3</a>.</audio>'
+                  + short_t + '</details>')
     artifacts_blocks.append(_domain_section("10", "podcast", "Podcast", label, inner))
     toc_new.append((label, '<li><a href="#podcast"><span class="toc-num">10</span><span class="toc-label">Podcast</span><span class="toc-weight">%s</span></a></li>' % label))
 
@@ -273,6 +280,13 @@ if artifacts_blocks:
     if ".podcast-short" not in page:
         j = _main_style_end(page)
         page = page[:j] + "\n.podcast-short { margin-top: 1rem; max-width: 34rem; }\n.podcast-short summary { font-size: .85rem; }\n" + page[j:]
+    if ".transcript" not in page:
+        j = _main_style_end(page)
+        page = page[:j] + ("\n.transcript { margin-top: .75rem; max-width: 34rem; }"
+                           "\n.transcript summary { font-size: .85rem; color: var(--muted); width: fit-content; }"
+                           "\n.transcript p { margin: .45rem 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }"
+                           "\n.transcript strong { color: var(--ink); }"
+                           "\n@media print { .transcript:not([open]) > :not(summary) { display: block; } }\n") + page[j:]
     block = ("<!-- artifacts:aif-c01:start -->\n<div class=\"wrap\"><div class=\"domains\">\n"
              + "\n".join(artifacts_blocks) + "\n</div></div>\n<!-- artifacts:aif-c01:end -->")
     if "<!-- artifacts:aif-c01:start -->" in page:

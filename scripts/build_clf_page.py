@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from hero_art import cloud_svg, hero_svg
+from transcript import transcript_html
 
 HERE = Path(__file__).resolve().parents[1]
 AIF = (HERE / "aif-c01" / "index.html").read_text()
@@ -23,11 +24,6 @@ header = grab(r'<header class="site-header">.*?</header>', AIF, "header")
 footer = grab(r'<footer class="site-footer">.*?</footer>', AIF, "footer")
 toggle_script = grab(r"<script>\n\(\(\) => \{\n  const root.*?</script>", AIF, "toggle script")
 
-footer_note = (
-    'Made with <a href="https://www.surfsense.com" target="_blank" '
-    'rel="noreferrer noopener">SurfSense</a>.'
-)
-footer = re.sub(r'<p class="footer-note">.*?</p>', f'<p class="footer-note">{footer_note}</p>', footer, flags=re.S)
 toggle_script = toggle_script.replace("surfsense-aif-theme", "surfsense-clf-theme")
 
 EXTRA_CSS = """
@@ -63,6 +59,10 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 @media print { .footer-art, .band-art { display: none; } }
 .podcast-short { margin-top: 1rem; max-width: 34rem; }
 .podcast-short summary { font-size: .85rem; }
+.transcript { margin-top: .75rem; max-width: 34rem; }
+.transcript summary { font-size: .85rem; color: var(--muted); width: fit-content; }
+.transcript p { margin: .45rem 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+.transcript strong { color: var(--ink); }
 .band-art .hero-nodes circle { fill: currentColor; stroke: none; }
 @keyframes cloud-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(22px,-11px,0); } }
 @keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
@@ -251,12 +251,19 @@ resources_html = f"""
       {''.join(res_group(g) for g in RES["groups"])}
     </section>"""
 
+def _transcript(name):
+    path = SITE / "source" / name
+    return transcript_html(path.read_text()) if path.exists() else ""
+
+
+long_transcript = _transcript("podcast-long.md")
 short_block = ""
 if (SITE / "clf-c02-podcast-short.mp3").exists():
-    short_block = """<details class="podcast-short"><summary>Short version (about 3 minutes)</summary>
+    short_block = f"""<details class="podcast-short"><summary>Short version (about 3 minutes)</summary>
       <audio controls preload="metadata" src="clf-c02-podcast-short.mp3">
         Your browser does not support audio playback. <a href="clf-c02-podcast-short.mp3">Download the MP3</a>.
       </audio>
+      {_transcript("podcast-short.md")}
       </details>
 """
 
@@ -265,7 +272,6 @@ PAGE = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -361,6 +367,7 @@ PAGE = f"""<!doctype html>
       <audio controls preload="metadata" src="clf-c02-weak-spot-drills.mp3">
         Your browser does not support audio playback. <a href="clf-c02-weak-spot-drills.mp3">Download the MP3</a>.
       </audio>
+      {long_transcript}
 {short_block}    </section>
 {resources_html}
   </div>

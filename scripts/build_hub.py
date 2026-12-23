@@ -19,9 +19,6 @@ header = grab(r'<header class="site-header">.*?</header>', "header")
 footer = grab(r'<footer class="site-footer">.*?</footer>', "footer")
 toggle_script = grab(r"<script>\n\(\(\) => \{\n  const root.*?</script>", "toggle script")
 
-note = ('Made with <a href="https://www.surfsense.com" target="_blank" '
-        'rel="noreferrer noopener">SurfSense</a>.')
-footer = re.sub(r'<p class="footer-note">.*?</p>', f'<p class="footer-note">{note}</p>', footer, flags=re.S)
 STICKY_CSS = """
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; }
@@ -32,7 +29,7 @@ ART_CSS = """
 .hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
 .hero-art .hero-nodes circle { fill: currentColor; stroke: none; }
 .hero > :not(.hero-art) { position: relative; }
-@media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
+@media (max-width: 860px) { .hero-art { width: 240px; right: -.5rem; opacity: .7; } }
 @media print { .hero-art { display: none; } }
 """
 if ".hero-art" not in style:
@@ -53,7 +50,6 @@ PAGE = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
