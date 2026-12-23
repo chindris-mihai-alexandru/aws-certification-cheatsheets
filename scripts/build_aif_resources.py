@@ -76,6 +76,10 @@ page = re.sub(r"\n  html \{ scroll-behavior: auto; \}\n  \* \{ transition-durati
 page = re.sub(r"(\.(?:podcast-note|res-intro) \{[^}]*max-width: )52rem", r"\g<1>44rem", page)
 page = re.sub(r"(details p \{[^}]*max-width: )52rem", r"\g<1>44rem", page)
 page = re.sub(r"(body \{ min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column);(\s*\})", r"\1; overflow-x: clip;\2", page, count=1)
+if "html { scroll-behavior: smooth; overflow-x" not in page:
+    # 100vw on the full-bleed band includes classic scrollbars; clip the axis
+    # at the root so no page can scroll sideways, without a scroll container.
+    page = page.replace("html { scroll-behavior: smooth;", "html { scroll-behavior: smooth; overflow-x: clip;", 1)
 if ".wrap + .review" not in page:
     page = page.replace(
         ".review { position: relative; overflow: hidden; }",
