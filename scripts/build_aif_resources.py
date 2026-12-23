@@ -86,8 +86,7 @@ elif "100dvh" not in page:
 ART_CSS = """
 .hero { position: relative; overflow: hidden; }
 .hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
-.hero-art .hero-nodes { stroke-opacity: .28; }
-.hero-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .5; }
+.hero-art .hero-nodes circle { fill: currentColor; stroke: none; }
 @media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
 @media print { .hero-art { display: none; } }
 """
@@ -109,6 +108,7 @@ FOOTER_BAND_CSS = """
 .review { position: relative; overflow: hidden; }
 .band-art { position: absolute; right: 1rem; top: 2.75rem; width: 150px; opacity: .7; pointer-events: none; }
 .band-art svg { display: block; width: 100%; height: auto; }
+.band-art .hero-nodes circle { fill: currentColor; stroke: none; }
 @media (max-width: 860px) { .band-art { width: 104px; opacity: .45; } }
 @media print { .footer-art, .band-art { display: none; } }
 """
@@ -117,6 +117,22 @@ if ".footer-art" not in page:
     page = page[:j] + FOOTER_BAND_CSS + page[j:]
 else:
     page = re.sub(r"(\.band-art \{[^}]*top: )[^;]+;", r"\g<1>2.75rem;", page, count=1)
+    page = page.replace(".hero-art .hero-nodes { stroke-opacity: .28; }\n", "")
+    if ".band-art .hero-nodes circle" not in page:
+        page = page.replace(".band-art svg { display: block; width: 100%; height: auto; }",
+                            ".band-art svg { display: block; width: 100%; height: auto; }\n.band-art .hero-nodes circle { fill: currentColor; stroke: none; }", 1)
+
+ANIM_CSS = """
+@keyframes cloud-drift-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(7px,-5px,0); } }
+@keyframes cloud-drift-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-6px,4px,0); } }
+.hero-art .drift-a { animation: cloud-drift-a 16s ease-in-out infinite alternate; }
+.hero-art .drift-b { animation: cloud-drift-b 22s ease-in-out infinite alternate; }
+.footer-art svg { animation: cloud-drift-a 20s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .hero-art .drift-b, .footer-art svg { animation: none; } }
+"""
+if "cloud-drift-a" not in page:
+    j = _main_style_end(page)
+    page = page[:j] + ANIM_CSS + page[j:]
 if 'class="footer-art"' in page:
     page = re.sub(r'<div class="footer-art"[^>]*>.*?</div>',
                   lambda m: '<div class="footer-art" aria-hidden="true">' + footer_svg() + "</div>",

@@ -1,36 +1,37 @@
 """Logo-derived artwork: clouds made of neural-link nodes.
 
-Every motif is a constellation: points sampled inside a union of circles
-(the brain-cloud outline) joined to their nearest neighbours, plus a base
-arc of linked nodes. Deterministic per variant. Line art in currentColor
-so it follows the page theme; placements are hero, traps-band corner, and
-footer strip.
+Points are sampled inside a union of circles (the brain-cloud outline):
+denser and smaller toward the core, sparser and larger at the rim, linked
+to near neighbours with distance-faded edges. Two layers (back/front) drift
+slowly in opposite phases via CSS classes (drift-a / drift-b), disabled
+under prefers-reduced-motion. A base arc of linked nodes sits under the
+hero cloud, echoing the mark. Deterministic per variant.
 """
 import math
 import random
 
-def _inside(x, y, blobs, pad=1.0):
-    return any((x - bx) ** 2 + (y - by) ** 2 <= (r * pad) ** 2 for bx, by, r in blobs)
+def _depth(x, y, blobs):
+    # Signed depth inside the union: >0 inside, larger near the core.
+    return max(r - math.hypot(x - bx, y - by) for bx, by, r in blobs)
 
-def _dedupe(pts, min_dist=11):
+def _dedupe(pts, min_dist=10):
     kept = []
     for px, py in pts:
         if all((px - qx) ** 2 + (py - qy) ** 2 >= min_dist ** 2 for qx, qy in kept):
             kept.append((px, py))
     return kept
 
-def _mesh(blobs, seed, step, extra_pts=(), max_dist=58):
+def _mesh_layer(blobs, seed, step, opacity_scale=1.0):
     rng = random.Random(seed)
-    pts = []
-    # Boundary points along each circle, kept when on or inside the union.
+    pts = []  # (x, y, depth)
     for bx, by, r in blobs:
         n = max(6, int(r * 0.5))
         for i in range(n):
             a = 2 * math.pi * i / n + rng.uniform(-0.05, 0.05)
             x, y = bx + r * math.cos(a), by + r * math.sin(a)
-            if _inside(x, y, blobs, 1.03):
-                pts.append((x, y))
-    # Interior jittered grid.
+            d = _depth(x, y, blobs)
+            if d >= -3:
+                pts.append((x, y, max(d, 0.0)))
     x0 = min(bx - r for bx, by, r in blobs)
     x1 = max(bx + r for bx, by, r in blobs)
     y0 = min(by - r for bx, by, r in blobs)
@@ -41,20 +42,32 @@ def _mesh(blobs, seed, step, extra_pts=(), max_dist=58):
         gx = x0 + (step / 2 if row % 2 else 0)
         while gx <= x1:
             x, y = gx + rng.uniform(-4, 4), gy + rng.uniform(-4, 4)
-            if _inside(x, y, blobs, 0.97):
-                pts.append((x, y))
+            d = _depth(x, y, blobs)
+            if d > 0 and rng.random() < min(1.0, 0.30 + d / 26.0):
+                pts.append((x, y, d))
             gx += step
         gy += step * 0.86
         row += 1
-    pts = _dedupe([(round(x), round(y)) for x, y in pts] + list(extra_pts))
-    edges = []
-    for i, (ax, ay) in enumerate(pts):
-        near = sorted(((ax - bx) ** 2 + (ay - by) ** 2, j) for j, (bx, by) in enumerate(pts) if j != i)[:2]
+    # Dedupe keeping the deepest occurrence's depth.
+    best = {}
+    for x, y, d in pts:
+        key = (round(x), round(y))
+        if key not in best or d > best[key][2]:
+            best[key] = (round(x), round(y), d)
+    pts = _dedupe(list(best.values()))
+    parts = []
+    for i, (ax, ay, da) in enumerate(pts):
+        near = sorted(((ax - bx) ** 2 + (ay - by) ** 2, j) for j, (bx, by, _) in enumerate(pts) if j != i)[:2]
         for dist, j in near:
-            if j > i and dist < max_dist ** 2:
-                edges.append(f'<line x1="{ax}" y1="{ay}" x2="{pts[j][0]}" y2="{pts[j][1]}"/>')
-    dots = "".join(f'<circle cx="{px}" cy="{py}" r="3.4"/>' for px, py in pts)
-    return f'<g class="hero-nodes">{"".join(edges)}{dots}</g>'
+            if j > i and dist < 58 ** 2:
+                op = max(0.10, 0.52 - math.sqrt(dist) / 130.0) * opacity_scale
+                parts.append(f'<line x1="{ax}" y1="{ay}" x2="{pts[j][0]}" y2="{pts[j][1]}" stroke-opacity="{op:.2f}"/>')
+    for px, py, d in pts:
+        t = min(1.0, d / 30.0)
+        r = 3.1 - 1.7 * t + rng.uniform(-0.4, 0.4)
+        op = (0.28 + 0.5 * t) * opacity_scale
+        parts.append(f'<circle cx="{px}" cy="{py}" r="{max(1.1, r):.1f}" fill-opacity="{op:.2f}"/>')
+    return f'<g class="hero-nodes">{"".join(parts)}</g>'
 
 def _base_arc(x0, x1, y, sag=22):
     pts = []
@@ -68,21 +81,24 @@ def _base_arc(x0, x1, y, sag=22):
     return f'<g class="hero-nodes">{lines}{dots}</g>'
 
 _BRAIN_BLOBS = [
-    (95, 108, 42), (142, 80, 52), (190, 96, 44),
-    (238, 96, 44), (286, 80, 52), (332, 108, 42),
-    (122, 142, 40), (185, 154, 44), (248, 154, 44), (305, 142, 40),
+    (95, 112, 40), (140, 82, 52), (190, 98, 44),
+    (238, 98, 44), (286, 82, 52), (330, 112, 40),
+    (118, 148, 42), (185, 160, 46), (248, 160, 46), (308, 148, 42),
+    (150, 172, 38), (215, 178, 40), (278, 170, 38),
 ]
 
 def hero_svg(variant: str) -> str:
     cfg = {
-        "hub":     dict(step=32, seed=3, arc=(52, 368, 232)),
-        "clf-c02": dict(step=27, seed=5, arc=(52, 368, 238)),
-        "aif-c01": dict(step=23, seed=8, arc=(48, 372, 242)),
+        "hub":     dict(step=30, seed=3, arc=(52, 368, 244)),
+        "clf-c02": dict(step=25, seed=5, arc=(52, 368, 248)),
+        "aif-c01": dict(step=21, seed=8, arc=(48, 372, 252)),
     }[variant]
+    back = [(bx + 7, by - 5, r * 1.07) for bx, by, r in _BRAIN_BLOBS]
     return (
         '<svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" '
         'stroke-linecap="round" aria-hidden="true" focusable="false">'
-        + _mesh(_BRAIN_BLOBS, cfg["seed"], cfg["step"])
+        f'<g class="drift-b">{_mesh_layer(back, cfg["seed"] + 40, cfg["step"] + 9, opacity_scale=0.45)}</g>'
+        f'<g class="drift-a">{_mesh_layer(_BRAIN_BLOBS, cfg["seed"], cfg["step"])}</g>'
         + _base_arc(*cfg["arc"])
         + "</svg>"
     )
@@ -90,11 +106,11 @@ def hero_svg(variant: str) -> str:
 def cloud_svg() -> str:
     blobs = [(66, 64, 34), (118, 44, 42), (172, 50, 38), (222, 64, 34), (258, 76, 26), (120, 84, 32), (196, 86, 30)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 21) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh_layer(blobs, 11, 19) + "</svg>")
 
 def footer_svg() -> str:
-    blobs = [(92, 34, 16), (122, 27, 19), (150, 34, 16),
-             (338, 36, 15), (366, 29, 18), (394, 36, 15),
-             (606, 34, 16), (636, 27, 19), (664, 34, 16)]
-    return ('<svg viewBox="0 0 720 64" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 15, max_dist=38) + "</svg>")
+    blobs = [(92, 36, 16), (122, 29, 19), (150, 36, 16),
+             (338, 38, 15), (366, 31, 18), (394, 38, 15),
+             (606, 36, 16), (636, 29, 19), (664, 36, 16)]
+    return ('<svg viewBox="0 0 720 72" fill="none" stroke="currentColor" stroke-linecap="round" '
+            'aria-hidden="true" focusable="false">' + _mesh_layer(blobs, 7, 14) + "</svg>")
