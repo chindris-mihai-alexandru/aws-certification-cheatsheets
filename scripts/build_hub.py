@@ -38,16 +38,12 @@ ART_CSS = """
 if ".hero-art" not in style:
     style = style.replace("</style>", ART_CSS + "</style>", 1)
 ANIM_CSS = """
-@keyframes cloud-drift-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(14px,-8px,0); } }
-@keyframes cloud-drift-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-11px,6px,0); } }
-@keyframes node-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .15; } }
-.hero-art .drift-a { animation: cloud-drift-a 14s ease-in-out infinite alternate; }
-.hero-art .drift-b { animation: cloud-drift-b 20s ease-in-out infinite alternate; }
-.hero-art circle.tw, .band-art circle.tw, .footer-art circle.tw { animation: node-twinkle 3.5s ease-in-out infinite; }
-.footer-art svg { animation: cloud-drift-a 24s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .hero-art .drift-b, .hero-art circle.tw, .band-art circle.tw, .footer-art circle.tw, .footer-art svg { animation: none; } }
+@keyframes cloud-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(16px,-6px,0); } }
+.hero-art .drift-a { animation: cloud-drift 15s ease-in-out infinite alternate; }
+.footer-art svg { animation: cloud-drift 22s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .footer-art svg { animation: none; } }
 """
-if "cloud-drift-a" not in style:
+if "@keyframes cloud-drift " not in style:
     style = style.replace("</style>", ANIM_CSS + "</style>", 1)
 toggle_script = toggle_script.replace("surfsense-aif-theme", "surfsense-hub-theme")
 
