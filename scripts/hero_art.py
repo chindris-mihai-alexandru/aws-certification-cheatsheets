@@ -16,11 +16,11 @@ def _depth(x, y, blobs):
         best = max(best, (1.0 - q) * min(rx, ry))
     return best
 
-def _mesh(blobs, seed, step, clip_y, max_dist=44):
+def _mesh(blobs, seed, step, clip_y, max_dist=44, fill_opacity=0.05, boundary_n=0.24):
     rng = random.Random(seed)
     pts = []  # (x, y, depth)
     for bx, by, rx, ry in blobs:
-        n = max(6, int((rx + ry) * 0.24))
+        n = max(6, int((rx + ry) * boundary_n))
         for i in range(n):
             a = 2 * math.pi * i / n + rng.uniform(-0.05, 0.05)
             x, y = bx + rx * math.cos(a), by + ry * math.sin(a)
@@ -64,7 +64,7 @@ def _mesh(blobs, seed, step, clip_y, max_dist=44):
     pts = kept
     parts = []
     for bx, by, rx, ry in blobs:
-        parts.append(f'<ellipse cx="{bx}" cy="{by}" rx="{rx}" ry="{ry}" fill="currentColor" fill-opacity="0.05" stroke="none"/>')
+        parts.append(f'<ellipse cx="{bx}" cy="{by}" rx="{rx}" ry="{ry}" fill="currentColor" fill-opacity="{fill_opacity}" stroke="none"/>')
     for i, (ax, ay, _da) in enumerate(pts):
         near = sorted(((ax - bx) ** 2 + (ay - by) ** 2, j) for j, (bx, by, _) in enumerate(pts) if j != i)[:2]
         for dist, j in near:
@@ -82,8 +82,8 @@ def _mesh(blobs, seed, step, clip_y, max_dist=44):
     return f'<g class="hero-nodes">{"".join(parts)}</g>'
 
 _HERO_BLOBS = [
-    (210, 158, 185, 40),
-    (105, 124, 32, 32), (172, 84, 56, 56), (262, 104, 46, 46), (322, 134, 28, 28),
+    (210, 160, 185, 40),
+    (115, 128, 34, 34), (190, 104, 48, 48), (268, 120, 40, 40), (322, 140, 26, 26),
 ]
 
 def _trail(seed, x0=330, y0=150):
@@ -103,12 +103,12 @@ def hero_svg(variant: str) -> str:
     return (
         '<svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" '
         'stroke-linecap="round" aria-hidden="true" focusable="false">'
-        f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196)}{_trail(seed)}</g>'
+        f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196, fill_opacity=0.09, boundary_n=0.15)}{_trail(seed)}</g>'
         "</svg>"
     )
 
 def cloud_svg() -> str:
-    blobs = [(170, 80, 115, 26), (88, 68, 26, 26), (146, 38, 40, 40), (222, 60, 30, 30), (268, 80, 18, 18)]
+    blobs = [(170, 80, 115, 26), (92, 66, 27, 27), (146, 48, 36, 36), (222, 62, 30, 30), (266, 80, 18, 18)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
             'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 17, clip_y=98, max_dist=40) + "</svg>")
 
