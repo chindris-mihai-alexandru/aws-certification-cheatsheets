@@ -127,11 +127,12 @@ else:
 
 ANIM_CSS = """
 @keyframes cloud-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(22px,-11px,0); } }
+@keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
 .hero-art .drift-a { animation: cloud-drift 13s ease-in-out infinite alternate; }
-.footer-art svg { animation: cloud-drift 22s ease-in-out infinite alternate; }
+.footer-art svg { animation: footer-drift 22s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .footer-art svg { animation: none; } }
 """
-_markers = ("cloud-drift", "node-twinkle", ".drift-a", ".drift-b", "circle.tw")
+_markers = ("cloud-drift", "footer-drift", "node-twinkle", ".drift-a", ".drift-b", "circle.tw")
 page = "\n".join(ln for ln in page.split("\n") if not any(m in ln for m in _markers))
 j = _main_style_end(page)
 page = page[:j].rstrip("\n") + "\n" + ANIM_CSS.strip("\n") + "\n" + page[j:]
