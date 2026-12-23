@@ -57,10 +57,10 @@ def _wave(y, amp, phase, width=420):
     return d
 
 def _swoosh():
-    # Tapered filled wave: thin tail left, swelling middle, curl hook right.
-    return ('<path d="M14,150 C90,104 180,92 262,108 C304,116 332,140 330,170 '
-            'C328,196 304,210 282,200 C264,192 262,168 278,156 '
-            'C214,150 120,158 14,150 Z" fill="currentColor" fill-opacity="0.12" stroke="none"/>')
+    # Main wave as a tapered-feeling thick stroke sweeping up to a curl hook.
+    return ('<path d="M12,156 C96,104 196,88 282,104 C326,112 350,140 338,172 '
+            'C328,198 298,208 282,190 C270,176 278,154 298,150" '
+            'fill="none" stroke-width="6" stroke-opacity="0.30"/>')
 
 def hero_svg(variant: str) -> str:
     cfg = {
