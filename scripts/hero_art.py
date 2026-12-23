@@ -39,7 +39,7 @@ def _mesh(blobs, seed, step, clip_y):
         while gx <= x1:
             x, y = gx + rng.uniform(-4, 4), gy + rng.uniform(-4, 4)
             d = _depth(x, y, blobs)
-            if d > 0 and y <= clip_y and rng.random() < min(1.0, 0.30 + d / 26.0):
+            if d > 0 and y <= clip_y and rng.random() < min(1.0, 0.40 + d / 24.0):
                 pts.append((x, y, d))
             gx += step
         gy += step * 0.86
