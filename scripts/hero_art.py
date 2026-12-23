@@ -38,19 +38,20 @@ def _fill_path(blobs, clip_y):
         out.append(f"M {pts} L {run[-1][0]},{clip_y} L {run[0][0]},{clip_y} Z")
     return "".join(out)
 
-def _mesh(blobs, seed, step, clip_y, max_dist=44, fill_opacity=0.05, boundary_n=0.24, r_scale=1.0):
+def _mesh(blobs, seed, step, clip_y, max_dist=44, fill_opacity=0.05, r_scale=1.0):
     rng = random.Random(seed)
     pts = []  # (x, y, depth)
-    for bx, by, rx, ry in blobs:
-        n = max(6, int((rx + ry) * boundary_n))
-        for i in range(n):
-            a = 2 * math.pi * i / n + rng.uniform(-0.05, 0.05)
-            x, y = bx + rx * math.cos(a), by + ry * math.sin(a)
-            if y > clip_y:
-                continue
-            d = _depth(x, y, blobs)
-            if d >= -3:
-                pts.append((x, y, max(d, 0.0)))
+    # Boundary points only on the outer silhouette top (per-blob perimeters
+    # would leave ring outlines buried inside the union).
+    x_lo = min(bx - rx for bx, by, rx, ry in blobs)
+    x_hi = max(bx + rx for bx, by, rx, ry in blobs)
+    x = x_lo + 4
+    while x <= x_hi - 4:
+        tops = [by - ry * math.sqrt(max(0.0, 1.0 - ((x - bx) / rx) ** 2))
+                for bx, by, rx, ry in blobs if abs(x - bx) < rx]
+        if tops and min(tops) <= clip_y:
+            pts.append((x + rng.uniform(-2, 2), min(tops) + rng.uniform(-2, 2), 0.0))
+        x += step * 0.45
     x0 = min(bx - rx for bx, by, rx, ry in blobs)
     x1 = max(bx + rx for bx, by, rx, ry in blobs)
     y0 = min(by - ry for bx, by, rx, ry in blobs)
@@ -125,14 +126,14 @@ def hero_svg(variant: str) -> str:
     return (
         '<svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" '
         'stroke-linecap="round" aria-hidden="true" focusable="false">'
-        f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196, max_dist=62, fill_opacity=0.05, boundary_n=0.12)}{_trail(seed)}</g>'
+        f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196, max_dist=62, fill_opacity=0.05)}{_trail(seed)}</g>'
         "</svg>"
     )
 
 def cloud_svg() -> str:
     blobs = [(170, 82, 115, 22), (92, 68, 26, 26), (146, 52, 34, 34), (222, 64, 28, 28), (266, 82, 17, 17)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 22, clip_y=100, max_dist=52, fill_opacity=0.05, boundary_n=0.12, r_scale=1.7) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 22, clip_y=100, max_dist=52, fill_opacity=0.05, r_scale=1.7) + "</svg>")
 
 def footer_svg() -> str:
     blobs = []
