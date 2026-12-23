@@ -120,7 +120,7 @@ else:
     page = re.sub(r"(\.band-art \{[^}]*top: )[^;]+;", r"\g<1>2.75rem;", page, count=1)
     page = page.replace(".hero-art .hero-nodes { stroke-opacity: .28; }\n", "")
     page = re.sub(r"(\.band-art \{[^}]*width: )(?:150|170)px", r"\g<1>210px", page, count=1)
-    page = page.replace("opacity: .8; pointer-events: none; }", "opacity: .95; pointer-events: none; }", 1)
+    page = re.sub(r"(\.band-art \{[^}]*opacity: )(?:\.7|\.8);", r"\g<1>.95;", page, count=1)
     if ".band-art .hero-nodes circle" not in page:
         page = page.replace(".band-art svg { display: block; width: 100%; height: auto; }",
                             ".band-art svg { display: block; width: 100%; height: auto; }\n.band-art .hero-nodes circle { fill: currentColor; stroke: none; }", 1)
