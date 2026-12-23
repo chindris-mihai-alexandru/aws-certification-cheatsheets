@@ -16,7 +16,29 @@ def _depth(x, y, blobs):
         best = max(best, (1.0 - q) * min(rx, ry))
     return best
 
-def _mesh(blobs, seed, step, clip_y, max_dist=44, fill_opacity=0.05, boundary_n=0.24):
+def _fill_path(blobs, clip_y):
+    """One flat-bottomed silhouette per cloud run, filled once (no compounding overlaps)."""
+    x_lo = min(bx - rx for bx, by, rx, ry in blobs)
+    x_hi = max(bx + rx for bx, by, rx, ry in blobs)
+    runs, cur, x = [], [], x_lo
+    while x <= x_hi:
+        tops = [by - ry * math.sqrt(max(0.0, 1.0 - ((x - bx) / rx) ** 2))
+                for bx, by, rx, ry in blobs if abs(x - bx) < rx]
+        if tops:
+            cur.append((round(x, 1), round(min(tops), 1)))
+        elif cur:
+            runs.append(cur)
+            cur = []
+        x += 2
+    if cur:
+        runs.append(cur)
+    out = []
+    for run in runs:
+        pts = " L ".join(f"{px},{py}" for px, py in run)
+        out.append(f"M {pts} L {run[-1][0]},{clip_y} L {run[0][0]},{clip_y} Z")
+    return "".join(out)
+
+def _mesh(blobs, seed, step, clip_y, max_dist=44, fill_opacity=0.05, boundary_n=0.24, r_scale=1.0):
     rng = random.Random(seed)
     pts = []  # (x, y, depth)
     for bx, by, rx, ry in blobs:
@@ -63,8 +85,8 @@ def _mesh(blobs, seed, step, clip_y, max_dist=44, fill_opacity=0.05, boundary_n=
             kept.append(p)
     pts = kept
     parts = []
-    for bx, by, rx, ry in blobs:
-        parts.append(f'<ellipse cx="{bx}" cy="{by}" rx="{rx}" ry="{ry}" fill="currentColor" fill-opacity="{fill_opacity}" stroke="none"/>')
+    if fill_opacity > 0:
+        parts.append(f'<path d="{_fill_path(blobs, clip_y)}" fill="currentColor" fill-opacity="{fill_opacity}" stroke="none"/>')
     for i, (ax, ay, _da) in enumerate(pts):
         near = sorted(((ax - bx) ** 2 + (ay - by) ** 2, j) for j, (bx, by, _) in enumerate(pts) if j != i)[:2]
         for dist, j in near:
@@ -75,7 +97,7 @@ def _mesh(blobs, seed, step, clip_y, max_dist=44, fill_opacity=0.05, boundary_n=
     for px, py, d in pts:
         dens = sum(1 for qx, qy, _ in pts if (px - qx) ** 2 + (py - qy) ** 2 <= 34 ** 2)
         t = min(1.0, d / 30.0)
-        r = max(1.1, (3.2 - 1.7 * t) * (1.18 - 0.09 * min(dens, 6)) + rng.uniform(-0.35, 0.35))
+        r = max(1.1 * r_scale, ((3.2 - 1.7 * t) * (1.18 - 0.09 * min(dens, 6)) + rng.uniform(-0.35, 0.35)) * r_scale)
         shade = 1.0 - 0.22 * max(0.0, min(1.0, (py - top_y) / max(1.0, clip_y - top_y)))
         op = min(0.9, (0.30 + 0.48 * t) * (0.82 + 0.05 * min(dens, 6))) * shade
         parts.append(f'<circle cx="{px}" cy="{py}" r="{r:.1f}" fill-opacity="{op:.2f}"/>')
@@ -110,7 +132,7 @@ def hero_svg(variant: str) -> str:
 def cloud_svg() -> str:
     blobs = [(170, 82, 115, 22), (92, 68, 26, 26), (146, 52, 34, 34), (222, 64, 28, 28), (266, 82, 17, 17)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 22, clip_y=100, max_dist=52, fill_opacity=0.05, boundary_n=0.12) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 22, clip_y=100, max_dist=52, fill_opacity=0.05, boundary_n=0.12, r_scale=1.7) + "</svg>")
 
 def footer_svg() -> str:
     blobs = []
