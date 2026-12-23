@@ -45,6 +45,38 @@ if "@keyframes cloud-drift " not in style:
     style = style.replace("</style>", ANIM_CSS + "</style>", 1)
 toggle_script = toggle_script.replace("surfsense-aif-theme", "surfsense-hub-theme")
 
+HUB_HERO = """  <section class="hero">
+    {hero}
+    <p class="eyebrow">AWS Certification</p>
+    <h1>AWS Exam Cheat Sheets</h1>
+    <p class="deck">One revision page for each AWS exam, built with SurfSense from the official exam guides. Each sheet covers the official domains and weights, key services, potential exam traps, and practice drills.</p>
+    <ul class="facts">
+      <li>AI Practitioner (AIF-C01)</li>
+      <li>Cloud Practitioner (CLF-C02)</li>
+      <li>More exams to follow</li>
+    </ul>
+    <p class="eyebrow toc-eyebrow">Exams</p>
+    <ul class="toc">
+      <li><a href="aif-c01/"><span class="toc-num">01</span><span class="toc-label">AWS Certified AI Practitioner</span><span class="toc-weight">AIF-C01</span></a></li>
+      <li><a href="clf-c02/"><span class="toc-num">02</span><span class="toc-label">AWS Certified Cloud Practitioner</span><span class="toc-weight">CLF-C02</span></a></li>
+    </ul>
+    <p class="check">New sheets are added here as each exam is covered.</p>
+  </section>""".replace("{hero}", hero_svg("hub"))
+
+# Served for any missing address, at any depth, so its links are absolute.
+NOT_FOUND_HERO = """  <section class="hero">
+    {hero}
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p class="deck">This address does not exist on the site. It may be an old link: the cheat sheets live on the exam pages below.</p>
+    <p class="eyebrow toc-eyebrow">Where to go</p>
+    <ul class="toc">
+      <li><a href="/aws-certification-cheatsheets/"><span class="toc-num">01</span><span class="toc-label">All AWS exam cheat sheets</span><span class="toc-weight">Hub</span></a></li>
+      <li><a href="/aws-certification-cheatsheets/clf-c02/"><span class="toc-num">02</span><span class="toc-label">Cloud Practitioner</span><span class="toc-weight">CLF-C02</span></a></li>
+      <li><a href="/aws-certification-cheatsheets/aif-c01/"><span class="toc-num">03</span><span class="toc-label">AI Practitioner</span><span class="toc-weight">AIF-C01</span></a></li>
+    </ul>
+  </section>""".replace("{hero}", hero_svg("hub"))
+
 PAGE = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -84,23 +116,7 @@ PAGE = f"""<!doctype html>
 {header}
 <main id="main">
 <div class="wrap">
-  <section class="hero">
-    {hero_svg("hub")}
-    <p class="eyebrow">AWS Certification</p>
-    <h1>AWS Exam Cheat Sheets</h1>
-    <p class="deck">One revision page for each AWS exam, built with SurfSense from the official exam guides. Each sheet covers the official domains and weights, key services, potential exam traps, and practice drills.</p>
-    <ul class="facts">
-      <li>AI Practitioner (AIF-C01)</li>
-      <li>Cloud Practitioner (CLF-C02)</li>
-      <li>More exams to follow</li>
-    </ul>
-    <p class="eyebrow toc-eyebrow">Exams</p>
-    <ul class="toc">
-      <li><a href="aif-c01/"><span class="toc-num">01</span><span class="toc-label">AWS Certified AI Practitioner</span><span class="toc-weight">AIF-C01</span></a></li>
-      <li><a href="clf-c02/"><span class="toc-num">02</span><span class="toc-label">AWS Certified Cloud Practitioner</span><span class="toc-weight">CLF-C02</span></a></li>
-    </ul>
-    <p class="check">New sheets are added here as each exam is covered.</p>
-  </section>
+{HUB_HERO}
 </div>
 </main>
 {footer}
@@ -111,3 +127,13 @@ PAGE = f"""<!doctype html>
 
 (HERE / "index.html").write_text(PAGE)
 print("hub bytes:", len(PAGE))
+
+NOT_FOUND = (
+    PAGE.replace("<title>AWS Exam Cheat Sheets</title>", "<title>Page not found · AWS Exam Cheat Sheets</title>")
+    .replace(HUB_HERO, NOT_FOUND_HERO)
+    .replace('<link rel="canonical" href="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/">', "")
+    .replace('href="favicon.svg"', 'href="/aws-certification-cheatsheets/favicon.svg"')
+)
+assert NOT_FOUND_HERO in NOT_FOUND, "404 hero not swapped"
+(HERE / "404.html").write_text(NOT_FOUND)
+print("404 bytes:", len(NOT_FOUND))
