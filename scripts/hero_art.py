@@ -19,7 +19,7 @@ def _dedupe(pts, min_dist=11):
             kept.append((px, py))
     return kept
 
-def _mesh(blobs, seed, step, extra_pts=()):
+def _mesh(blobs, seed, step, extra_pts=(), max_dist=58):
     rng = random.Random(seed)
     pts = []
     # Boundary points along each circle, kept when on or inside the union.
@@ -51,7 +51,7 @@ def _mesh(blobs, seed, step, extra_pts=()):
     for i, (ax, ay) in enumerate(pts):
         near = sorted(((ax - bx) ** 2 + (ay - by) ** 2, j) for j, (bx, by) in enumerate(pts) if j != i)[:2]
         for dist, j in near:
-            if j > i and dist < 58 ** 2:
+            if j > i and dist < max_dist ** 2:
                 edges.append(f'<line x1="{ax}" y1="{ay}" x2="{pts[j][0]}" y2="{pts[j][1]}"/>')
     dots = "".join(f'<circle cx="{px}" cy="{py}" r="3.4"/>' for px, py in pts)
     return f'<g class="hero-nodes">{"".join(edges)}{dots}</g>'
@@ -93,9 +93,8 @@ def cloud_svg() -> str:
             'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 21) + "</svg>")
 
 def footer_svg() -> str:
-    blobs = [(84, 22, 15), (112, 16, 18), (142, 22, 15),
-             (330, 24, 14), (358, 17, 17), (386, 24, 14),
-             (600, 22, 15), (630, 16, 18), (660, 22, 15)]
-    spares = [(240, 30), (268, 22), (492, 28), (520, 20)]
-    return ('<svg viewBox="0 0 720 44" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 17, extra_pts=spares) + "</svg>")
+    blobs = [(92, 34, 16), (122, 27, 19), (150, 34, 16),
+             (338, 36, 15), (366, 29, 18), (394, 36, 15),
+             (606, 34, 16), (636, 27, 19), (664, 34, 16)]
+    return ('<svg viewBox="0 0 720 64" fill="none" stroke="currentColor" stroke-linecap="round" '
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 15, max_dist=38) + "</svg>")
