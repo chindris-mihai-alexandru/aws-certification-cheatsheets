@@ -341,9 +341,6 @@ h2 {
   .review { border-color: #ccc; }
   a { color: #000; text-decoration: none; }
 }
-  html { scroll-behavior: auto; }
-  * { transition-duration: .01ms !important; }
-}
 
 .res-intro { color: var(--muted); max-width: 52rem; margin: 0 0 .5rem; }
 .res-group h3 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .25rem; }
@@ -409,7 +406,7 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 @keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
 .hero-art .drift-a { animation: cloud-drift 13s ease-in-out infinite alternate; }
 .footer-art svg { animation: footer-drift 22s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .footer-art svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-art .drift-a, .footer-art svg { animation: none; } }
 
 .cards, .quizlist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
 .cards li, .quizlist li { padding: 1rem 0; border-bottom: 1px solid var(--border); }
@@ -452,7 +449,7 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 @keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
 .hero-art .drift-a { animation: cloud-drift 13s ease-in-out infinite alternate; }
 .footer-art svg { animation: footer-drift 22s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .footer-art svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-art .drift-a, .footer-art svg { animation: none; } }
 .domains > .domain:last-child { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }

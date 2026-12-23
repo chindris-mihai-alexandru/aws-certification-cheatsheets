@@ -68,6 +68,10 @@ page = re.sub(r"\.(footer-inner|footer-note|wordmark--small)\s*\{[^}]*\}\n?", ""
 page = re.sub(r'[^\n]*<meta name="robots"[^>]*>\n?', "", page)
 page = re.sub(r"(\.site-footer \{[^}]*padding: )2rem 0 2\.5rem", r"\g<1>1rem 0 2rem", page)
 page = re.sub(r"(\.footer-art \{[^}]*padding-top: )1\.25rem", r"\g<1>.5rem", page, count=1)
+# Inherited stylesheet has a stray brace after the print block that leaves
+# scroll-behavior:auto global, overriding the smooth rule. Remove it; the
+# reduced-motion guard lives in ANIM_CSS below.
+page = re.sub(r"\n  html \{ scroll-behavior: auto; \}\n  \* \{ transition-duration: \.01ms !important; \}\n\}", "", page)
 # One brand credit per page region: the header wordmark is the identity, the
 # footer note is the credit. The duplicate footer logo span is dropped.
 page = re.sub(r'\s*<span class="footer-brand"[^>]*>.*?</span>', "", page, flags=re.S)
@@ -157,7 +161,7 @@ ANIM_CSS = """
 @keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
 .hero-art .drift-a { animation: cloud-drift 13s ease-in-out infinite alternate; }
 .footer-art svg { animation: footer-drift 22s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .footer-art svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-art .drift-a, .footer-art svg { animation: none; } }
 """
 _markers = ("cloud-drift", "footer-drift", "node-twinkle", ".drift-a", ".drift-b", "circle.tw")
 page = "\n".join(ln for ln in page.split("\n") if not any(m in ln for m in _markers))

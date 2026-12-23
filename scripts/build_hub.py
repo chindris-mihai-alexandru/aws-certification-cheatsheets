@@ -39,7 +39,7 @@ ANIM_CSS = """
 @keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
 .hero-art .drift-a { animation: cloud-drift 13s ease-in-out infinite alternate; }
 .footer-art svg { animation: footer-drift 22s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .footer-art svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-art .drift-a, .footer-art svg { animation: none; } }
 """
 if "@keyframes cloud-drift " not in style:
     style = style.replace("</style>", ANIM_CSS + "</style>", 1)
