@@ -70,6 +70,25 @@ assert n == 1, "footer note not found"
 page = re.sub(r'\s*<span class="footer-brand"[^>]*>.*?</span>', "", page, flags=re.S)
 page = re.sub(r"[^\n]*\.footer-brand[^\n]*\n", "", page)
 
+OG_IMAGE = "https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/assets/og.png"
+if "og:image" not in page:
+    page = page.replace(
+        '<meta property="og:site_name" content="SurfSense">',
+        f'<meta property="og:site_name" content="SurfSense">\n<meta property="og:image" content="{OG_IMAGE}">',
+        1,
+    )
+page = page.replace(
+    '<meta name="twitter:card" content="summary">',
+    '<meta name="twitter:card" content="summary_large_image">',
+)
+if "twitter:image" not in page:
+    page = re.sub(
+        r'(<meta name="twitter:description"[^>]*>)',
+        rf'\1\n<meta name="twitter:image" content="{OG_IMAGE}">',
+        page,
+        count=1,
+    )
+
 STICKY_CSS = """
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; }
@@ -130,6 +149,7 @@ else:
                             ".band-art svg { display: block; width: 100%; height: auto; }\n.band-art .hero-nodes circle { fill: currentColor; stroke: none; }", 1)
 
 ANIM_CSS = """
+@media (max-width: 860px) { .hero-art { right: -.5rem; } } /* cloud-drift-mobile */
 @keyframes cloud-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(22px,-11px,0); } }
 @keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
 .hero-art .drift-a { animation: cloud-drift 13s ease-in-out infinite alternate; }

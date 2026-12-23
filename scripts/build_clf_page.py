@@ -276,9 +276,11 @@ PAGE = f"""<!doctype html>
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/clf-c02/">
 <meta property="og:site_name" content="SurfSense">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AWS Certified Cloud Practitioner CLF-C02 Cheat Sheet">
 <meta name="twitter:description" content="The four CLF-C02 exam domains, key AWS services, and the traps to watch for.">
+<meta name="twitter:image" content="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/assets/og.png">
 <link rel="canonical" href="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/clf-c02/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script>

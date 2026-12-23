@@ -64,9 +64,11 @@ PAGE = f"""<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/">
 <meta property="og:site_name" content="SurfSense">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AWS Exam Cheat Sheets">
 <meta name="twitter:description" content="Revision cheat sheets for AWS certification exams, made in SurfSense from the official exam guides.">
+<meta name="twitter:image" content="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/assets/og.png">
 <link rel="canonical" href="https://chindris-mihai-alexandru.github.io/aws-certification-cheatsheets/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
