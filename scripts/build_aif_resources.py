@@ -124,16 +124,29 @@ else:
                             ".band-art svg { display: block; width: 100%; height: auto; }\n.band-art .hero-nodes circle { fill: currentColor; stroke: none; }", 1)
 
 ANIM_CSS = """
-@keyframes cloud-drift-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(7px,-5px,0); } }
-@keyframes cloud-drift-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-6px,4px,0); } }
-.hero-art .drift-a { animation: cloud-drift-a 16s ease-in-out infinite alternate; }
-.hero-art .drift-b { animation: cloud-drift-b 22s ease-in-out infinite alternate; }
-.footer-art svg { animation: cloud-drift-a 20s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .hero-art .drift-b, .footer-art svg { animation: none; } }
+@keyframes cloud-drift-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(14px,-8px,0); } }
+@keyframes cloud-drift-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-11px,6px,0); } }
+@keyframes node-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .15; } }
+.hero-art .drift-a { animation: cloud-drift-a 14s ease-in-out infinite alternate; }
+.hero-art .drift-b { animation: cloud-drift-b 20s ease-in-out infinite alternate; }
+.hero-art circle.tw, .band-art circle.tw, .footer-art circle.tw { animation: node-twinkle 3.5s ease-in-out infinite; }
+.footer-art svg { animation: cloud-drift-a 24s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .hero-art .drift-b, .hero-art circle.tw, .band-art circle.tw, .footer-art circle.tw, .footer-art svg { animation: none; } }
 """
-if "cloud-drift-a" not in page:
+for _pat in (
+    r"@keyframes cloud-drift-[ab] \{[^\n]*\n",
+    r"@keyframes node-twinkle \{[^\n]*\n",
+    r"[^\n]*\.drift-[ab] \{[^\n]*\n",
+    r"[^\n]*circle\.tw \{[^\n]*\n",
+    r"[^\n]*\.footer-art svg \{ animation[^\n]*\n",
+    r"[^\n]*@media \(prefers-reduced-motion[^\n]*\n",
+):
+    page = re.sub(_pat, "", page)
+j = _main_style_end(page)
+page = page[:j] + ANIM_CSS + page[j:]
+if ".domain:last-child" not in page:
     j = _main_style_end(page)
-    page = page[:j] + ANIM_CSS + page[j:]
+    page = page[:j] + "\n.domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }\n.domains > .domain:last-child { margin-bottom: clamp(2.5rem, 5vw, 4rem); }\n" + page[j:]
 if ".hero > :not(.hero-art)" not in page:
     j = _main_style_end(page)
     page = page[:j] + "\n.hero > :not(.hero-art) { position: relative; }\n" + page[j:]

@@ -64,12 +64,15 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .podcast-short { margin-top: 1rem; max-width: 34rem; }
 .podcast-short summary { font-size: .85rem; }
 .band-art .hero-nodes circle { fill: currentColor; stroke: none; }
-@keyframes cloud-drift-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(7px,-5px,0); } }
-@keyframes cloud-drift-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-6px,4px,0); } }
-.hero-art .drift-a { animation: cloud-drift-a 16s ease-in-out infinite alternate; }
-.hero-art .drift-b { animation: cloud-drift-b 22s ease-in-out infinite alternate; }
-.footer-art svg { animation: cloud-drift-a 20s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .hero-art .drift-b, .footer-art svg { animation: none; } }
+@keyframes cloud-drift-a { from { transform: translate3d(0,0,0); } to { transform: translate3d(14px,-8px,0); } }
+@keyframes cloud-drift-b { from { transform: translate3d(0,0,0); } to { transform: translate3d(-11px,6px,0); } }
+@keyframes node-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .15; } }
+.hero-art .drift-a { animation: cloud-drift-a 14s ease-in-out infinite alternate; }
+.hero-art .drift-b { animation: cloud-drift-b 20s ease-in-out infinite alternate; }
+.hero-art circle.tw, .band-art circle.tw, .footer-art circle.tw { animation: node-twinkle 3.5s ease-in-out infinite; }
+.footer-art svg { animation: cloud-drift-a 24s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .hero-art .drift-b, .hero-art circle.tw, .band-art circle.tw, .footer-art circle.tw, .footer-art svg { animation: none; } }
+.domains > .domain:last-child { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
 .review { width: 100vw; margin-left: calc(50% - 50vw); }
