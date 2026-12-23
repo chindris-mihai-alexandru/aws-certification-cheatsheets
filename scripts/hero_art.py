@@ -16,7 +16,7 @@ def _depth(x, y, blobs):
         best = max(best, (1.0 - q) * min(rx, ry))
     return best
 
-def _mesh(blobs, seed, step, clip_y):
+def _mesh(blobs, seed, step, clip_y, max_dist=44):
     rng = random.Random(seed)
     pts = []  # (x, y, depth)
     for bx, by, rx, ry in blobs:
@@ -63,17 +63,21 @@ def _mesh(blobs, seed, step, clip_y):
             kept.append(p)
     pts = kept
     parts = []
+    for bx, by, rx, ry in blobs:
+        parts.append(f'<ellipse cx="{bx}" cy="{by}" rx="{rx}" ry="{ry}" fill="currentColor" fill-opacity="0.05" stroke="none"/>')
     for i, (ax, ay, _da) in enumerate(pts):
         near = sorted(((ax - bx) ** 2 + (ay - by) ** 2, j) for j, (bx, by, _) in enumerate(pts) if j != i)[:2]
         for dist, j in near:
-            if j > i and dist < 58 ** 2:
+            if j > i and dist < max_dist ** 2:
                 op = max(0.10, 0.52 - math.sqrt(dist) / 130.0)
                 parts.append(f'<line x1="{ax}" y1="{ay}" x2="{pts[j][0]}" y2="{pts[j][1]}" stroke-opacity="{op:.2f}"/>')
+    top_y = min(by - ry for bx, by, rx, ry in blobs)
     for px, py, d in pts:
         dens = sum(1 for qx, qy, _ in pts if (px - qx) ** 2 + (py - qy) ** 2 <= 34 ** 2)
         t = min(1.0, d / 30.0)
         r = max(1.1, (3.2 - 1.7 * t) * (1.18 - 0.09 * min(dens, 6)) + rng.uniform(-0.35, 0.35))
-        op = min(0.9, (0.30 + 0.48 * t) * (0.82 + 0.05 * min(dens, 6)))
+        shade = 1.0 - 0.22 * max(0.0, min(1.0, (py - top_y) / max(1.0, clip_y - top_y)))
+        op = min(0.9, (0.30 + 0.48 * t) * (0.82 + 0.05 * min(dens, 6))) * shade
         parts.append(f'<circle cx="{px}" cy="{py}" r="{r:.1f}" fill-opacity="{op:.2f}"/>')
     return f'<g class="hero-nodes">{"".join(parts)}</g>'
 
@@ -106,11 +110,11 @@ def hero_svg(variant: str) -> str:
 def cloud_svg() -> str:
     blobs = [(170, 80, 115, 26), (88, 64, 28, 28), (150, 42, 38, 38), (222, 58, 32, 32), (268, 78, 20, 20)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 18, clip_y=98) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 17, clip_y=98, max_dist=40) + "</svg>")
 
 def footer_svg() -> str:
     blobs = []
     for cx in (110, 362, 614):
         blobs += [(cx, 40, 52, 12), (cx - 28, 35, 12, 12), (cx - 4, 27, 16, 16), (cx + 26, 34, 13, 13)]
     return ('<svg viewBox="0 0 720 56" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 14, clip_y=46) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 14, clip_y=46, max_dist=34) + "</svg>")
