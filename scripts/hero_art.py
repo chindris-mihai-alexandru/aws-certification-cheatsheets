@@ -110,7 +110,7 @@ def hero_svg(variant: str) -> str:
 def cloud_svg() -> str:
     blobs = [(170, 80, 115, 26), (92, 66, 27, 27), (146, 48, 36, 36), (222, 62, 30, 30), (266, 80, 18, 18)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 17, clip_y=98, max_dist=40) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 17, clip_y=98, max_dist=40, fill_opacity=0.08, boundary_n=0.18) + "</svg>")
 
 def footer_svg() -> str:
     blobs = []
