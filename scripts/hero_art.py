@@ -79,8 +79,19 @@ def _mesh(blobs, seed, step, clip_y):
 
 _HERO_BLOBS = [
     (210, 158, 185, 40),
-    (118, 118, 38, 38), (200, 86, 56, 56), (288, 112, 44, 44),
+    (105, 124, 32, 32), (172, 84, 56, 56), (262, 104, 46, 46), (322, 134, 28, 28),
 ]
+
+def _trail(seed, x0=330, y0=150):
+    # Sparse unconnected nodes trailing down-right: the cloud dissolving with wind.
+    rng = random.Random(seed + 99)
+    parts = []
+    for i in range(14):
+        x = round(x0 + i * 7 + rng.uniform(-4, 4))
+        y = round(y0 + i * 3 + rng.uniform(-6, 6))
+        op = max(0.04, 0.26 - i * 0.018)
+        parts.append(f'<circle cx="{x}" cy="{y}" r="{max(1.0, 2.0 - i * 0.09):.1f}" fill-opacity="{op:.2f}"/>')
+    return f'<g class="hero-nodes">{"".join(parts)}</g>'
 
 def hero_svg(variant: str) -> str:
     step = {"hub": 29, "clf-c02": 24, "aif-c01": 21}[variant]
@@ -88,18 +99,18 @@ def hero_svg(variant: str) -> str:
     return (
         '<svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" '
         'stroke-linecap="round" aria-hidden="true" focusable="false">'
-        f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196)}</g>'
+        f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196)}{_trail(seed)}</g>'
         "</svg>"
     )
 
 def cloud_svg() -> str:
-    blobs = [(170, 76, 150, 26), (92, 56, 30, 30), (162, 40, 38, 38), (232, 58, 32, 32)]
+    blobs = [(170, 80, 115, 26), (88, 64, 28, 28), (150, 42, 38, 38), (222, 58, 32, 32), (268, 78, 20, 20)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
             'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 18, clip_y=98) + "</svg>")
 
 def footer_svg() -> str:
     blobs = []
     for cx in (110, 362, 614):
-        blobs += [(cx, 40, 52, 12), (cx - 24, 33, 13, 13), (cx, 26, 17, 17), (cx + 24, 33, 13, 13)]
+        blobs += [(cx, 40, 52, 12), (cx - 28, 35, 12, 12), (cx - 4, 27, 16, 16), (cx + 26, 34, 13, 13)]
     return ('<svg viewBox="0 0 720 56" fill="none" stroke="currentColor" stroke-linecap="round" '
             'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 14, clip_y=46) + "</svg>")
