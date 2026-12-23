@@ -96,6 +96,6 @@ def footer_svg() -> str:
     blobs = [(84, 22, 15), (112, 16, 18), (142, 22, 15),
              (330, 24, 14), (358, 17, 17), (386, 24, 14),
              (600, 22, 15), (630, 16, 18), (660, 22, 15)]
-    baseline = [(x, 36) for x in range(40, 701, 44)]
+    spares = [(240, 30), (268, 22), (492, 28), (520, 20)]
     return ('<svg viewBox="0 0 720 44" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 17, extra_pts=baseline) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 17, extra_pts=spares) + "</svg>")
