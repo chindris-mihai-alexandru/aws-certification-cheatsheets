@@ -323,11 +323,21 @@ if artifacts_blocks:
         assert n == 1, "artifacts markers malformed"
     else:
         page = page.replace("</main>", block + "\n</main>", 1)
+    # The TOC lists every section once, numbered, in page order.
+    page = page.replace(
+        '<span class="toc-num">&mdash;</span><span class="toc-label">Exam traps</span>',
+        '<span class="toc-num">07</span><span class="toc-label">Exam traps</span>',
+    )
     if 'href="#flashcards"' not in page:
         m = re.search(r'(<li><a href="#exam-traps">.*?</li>)', page, re.S)
         assert m, "exam-traps TOC row not found for artifacts"
-        rows = "\n      ".join(row for _, row in toc_new)
+        rows = "\n      ".join(row for _, row in toc_new if 'href="#podcast"' not in page)
         page = page.replace(m.group(1), m.group(1) + "\n      " + rows, 1)
+    if 'href="#podcast"' not in page:
+        m = re.search(r'<li><a href="#practice-quiz">.*?</li>', page, re.S)
+        assert m, "practice-quiz TOC row not found for podcast"
+        podcast_row = next(row for _, row in toc_new if 'href="#podcast"' in row)
+        page = page.replace(m.group(0), m.group(0) + "\n      " + podcast_row, 1)
 
 PAGE.write_text(page)
 print("aif page updated:", PAGE, "bytes:", len(page))
