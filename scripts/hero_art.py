@@ -108,7 +108,7 @@ def hero_svg(variant: str) -> str:
     )
 
 def cloud_svg() -> str:
-    blobs = [(170, 80, 115, 26), (88, 64, 28, 28), (150, 42, 38, 38), (222, 58, 32, 32), (268, 78, 20, 20)]
+    blobs = [(170, 80, 115, 26), (88, 68, 26, 26), (146, 38, 40, 40), (222, 60, 30, 30), (268, 80, 18, 18)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
             'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 17, clip_y=98, max_dist=40) + "</svg>")
 
@@ -116,5 +116,10 @@ def footer_svg() -> str:
     blobs = []
     for cx in (110, 362, 614):
         blobs += [(cx, 40, 52, 12), (cx - 28, 35, 12, 12), (cx - 4, 27, 16, 16), (cx + 26, 34, 13, 13)]
+    wisps = "".join(
+        f'<circle cx="{x}" cy="{y}" r="1.7" fill-opacity="0.30"/>'
+        for x, y in [(205, 40), (232, 33), (259, 38), (455, 36), (482, 29), (509, 34)]
+    )
     return ('<svg viewBox="0 0 720 56" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 14, clip_y=46, max_dist=34) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 7, 14, clip_y=46, max_dist=34)
+            + f'<g class="hero-nodes">{wisps}</g></svg>')

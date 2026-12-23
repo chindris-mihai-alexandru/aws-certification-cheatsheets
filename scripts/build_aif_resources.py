@@ -107,7 +107,7 @@ FOOTER_BAND_CSS = """
 .footer-art svg { display: block; width: 100%; height: auto; }
 .footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
 .review { position: relative; overflow: hidden; }
-.band-art { position: absolute; right: 1rem; top: 2.75rem; width: 150px; opacity: .7; pointer-events: none; }
+.band-art { position: absolute; right: 1rem; top: 2.75rem; width: 170px; opacity: .8; pointer-events: none; }
 .band-art svg { display: block; width: 100%; height: auto; }
 .band-art .hero-nodes circle { fill: currentColor; stroke: none; }
 @media (max-width: 860px) { .band-art { width: 104px; opacity: .45; } }
@@ -119,6 +119,7 @@ if ".footer-art" not in page:
 else:
     page = re.sub(r"(\.band-art \{[^}]*top: )[^;]+;", r"\g<1>2.75rem;", page, count=1)
     page = page.replace(".hero-art .hero-nodes { stroke-opacity: .28; }\n", "")
+    page = re.sub(r"(\.band-art \{[^}]*width: )150px", r"\g<1>170px", page, count=1)
     if ".band-art .hero-nodes circle" not in page:
         page = page.replace(".band-art svg { display: block; width: 100%; height: auto; }",
                             ".band-art svg { display: block; width: 100%; height: auto; }\n.band-art .hero-nodes circle { fill: currentColor; stroke: none; }", 1)

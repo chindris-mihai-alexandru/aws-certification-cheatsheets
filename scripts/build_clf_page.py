@@ -57,7 +57,7 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .footer-art svg { display: block; width: 100%; height: auto; }
 .footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
 .review { position: relative; overflow: hidden; }
-.band-art { position: absolute; right: 1rem; top: 2.75rem; width: 150px; opacity: .7; pointer-events: none; }
+.band-art { position: absolute; right: 1rem; top: 2.75rem; width: 170px; opacity: .8; pointer-events: none; }
 .band-art svg { display: block; width: 100%; height: auto; }
 @media (max-width: 860px) { .band-art { width: 104px; opacity: .45; } }
 @media print { .footer-art, .band-art { display: none; } }
