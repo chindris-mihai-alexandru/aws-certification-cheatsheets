@@ -38,8 +38,8 @@ ART_CSS = """
 if ".hero-art" not in style:
     style = style.replace("</style>", ART_CSS + "</style>", 1)
 ANIM_CSS = """
-@keyframes cloud-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(16px,-6px,0); } }
-.hero-art .drift-a { animation: cloud-drift 15s ease-in-out infinite alternate; }
+@keyframes cloud-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(22px,-11px,0); } }
+.hero-art .drift-a { animation: cloud-drift 13s ease-in-out infinite alternate; }
 .footer-art svg { animation: cloud-drift 22s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .hero-art .drift-a, .footer-art svg { animation: none; } }
 """
