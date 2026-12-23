@@ -87,6 +87,7 @@ ART_CSS = """
 .hero { position: relative; overflow: hidden; }
 .hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
 .hero-art .hero-nodes circle { fill: currentColor; stroke: none; }
+.hero > :not(.hero-art) { position: relative; }
 @media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
 @media print { .hero-art { display: none; } }
 """
@@ -133,6 +134,9 @@ ANIM_CSS = """
 if "cloud-drift-a" not in page:
     j = _main_style_end(page)
     page = page[:j] + ANIM_CSS + page[j:]
+if ".hero > :not(.hero-art)" not in page:
+    j = _main_style_end(page)
+    page = page[:j] + "\n.hero > :not(.hero-art) { position: relative; }\n" + page[j:]
 if 'class="footer-art"' in page:
     page = re.sub(r'<div class="footer-art"[^>]*>.*?</div>',
                   lambda m: '<div class="footer-art" aria-hidden="true">' + footer_svg() + "</div>",
