@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-from hero_art import hero_svg
+from hero_art import footer_svg, hero_svg, puffs_svg
 
 HERE = Path(__file__).resolve().parents[1]
 PAGE = HERE / "aif-c01" / "index.html"
@@ -99,6 +99,26 @@ if "hero-art" not in page:
     j = _main_style_end(page)
     page = page[:j] + ART_CSS + page[j:]
     page = page.replace('<section class="hero">', '<section class="hero">\n    ' + hero_svg("aif-c01"), 1)
+
+FOOTER_BAND_CSS = """
+.footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: 1.25rem; }
+.footer-art svg { display: block; width: 100%; height: auto; }
+.footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
+.review { position: relative; overflow: hidden; }
+.band-art { position: absolute; right: 1rem; top: .5rem; width: 150px; opacity: .7; pointer-events: none; }
+.band-art svg { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .band-art { width: 104px; opacity: .45; } }
+@media print { .footer-art, .band-art { display: none; } }
+"""
+if ".footer-art" not in page:
+    j = _main_style_end(page)
+    page = page[:j] + FOOTER_BAND_CSS + page[j:]
+if 'class="footer-art"' not in page:
+    page = page.replace('<footer class="site-footer">',
+                        '<footer class="site-footer">\n  <div class="footer-art" aria-hidden="true">' + footer_svg() + "</div>", 1)
+if 'class="band-art"' not in page:
+    page = page.replace('<section class="review" aria-labelledby="exam-traps">',
+                        '<section class="review" aria-labelledby="exam-traps">\n  <span class="band-art" aria-hidden="true">' + puffs_svg() + "</span>", 1)
 
 TOC_ROW = ('<li><a href="#resources-used-to-prep"><span class="toc-num">06</span>'
            '<span class="toc-label">Resources used to prep</span>'

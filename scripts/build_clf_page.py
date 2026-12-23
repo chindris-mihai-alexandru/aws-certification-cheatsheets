@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from hero_art import hero_svg
+from hero_art import hero_svg, puffs_svg
 
 HERE = Path(__file__).resolve().parents[1]
 AIF = (HERE / "aif-c01" / "index.html").read_text()
@@ -53,6 +53,14 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .hero-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .5; }
 @media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
 @media print { .hero-art { display: none; } }
+.footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: 1.25rem; }
+.footer-art svg { display: block; width: 100%; height: auto; }
+.footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
+.review { position: relative; overflow: hidden; }
+.band-art { position: absolute; right: 1rem; top: .5rem; width: 150px; opacity: .7; pointer-events: none; }
+.band-art svg { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .band-art { width: 104px; opacity: .45; } }
+@media print { .footer-art, .band-art { display: none; } }
 .podcast-short { margin-top: 1rem; max-width: 34rem; }
 .podcast-short summary { font-size: .85rem; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
@@ -303,6 +311,7 @@ PAGE = f"""<!doctype html>
   <div class="domains">
 {domains_html}
     <section class="review" aria-labelledby="exam-traps">
+      <span class="band-art" aria-hidden="true">{puffs_svg()}</span>
       <div class="wrap">
         <p class="eyebrow">Review</p>
         <h2 id="exam-traps">Exam traps</h2>

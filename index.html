@@ -397,6 +397,15 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 @media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
 @media print { .hero-art { display: none; } }
 
+.footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: 1.25rem; }
+.footer-art svg { display: block; width: 100%; height: auto; }
+.footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
+.review { position: relative; overflow: hidden; }
+.band-art { position: absolute; right: 1rem; top: .5rem; width: 150px; opacity: .7; pointer-events: none; }
+.band-art svg { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .band-art { width: 104px; opacity: .45; } }
+@media print { .footer-art, .band-art { display: none; } }
+
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; }
 </style>
@@ -445,7 +454,7 @@ main { flex: 1; }
 <main id="main">
 <div class="wrap">
   <section class="hero">
-    <svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false"><g stroke-width="2.5" stroke-opacity="0.30"><path d="M38,118 C20,96 30,66 58,62 C58,38 84,24 104,36 C116,18 144,18 156,38 C176,28 198,44 196,68 C214,76 218,98 204,114"/><path d="M382,118 C400,96 390,66 362,62 C362,38 336,24 316,36 C304,18 276,18 264,38 C244,28 222,44 224,68 C206,76 202,98 216,114"/></g><path d="M18,142 C110,96 210,88 296,116 C250,132 150,150 18,142 Z" fill="currentColor" fill-opacity="0.10"/><path d="M10,174 C77,152 110,184 143,174 C210,152 243,184 277,174 C343,152 377,184 410,174" fill="none" stroke-width="3" stroke-opacity="0.34"/><path d="M10,192 C77,184 110,208 143,192 C210,184 243,208 277,192 C343,184 377,208 410,192" fill="none" stroke-width="2" stroke-opacity="0.22"/><path d="M318,120 C356,128 372,164 356,196 C344,220 314,228 296,210 C282,196 286,172 304,166" fill="none" stroke-width="2.5" stroke-opacity="0.3"/><g class="hero-nodes"><path d="M52,262 C120,292 220,292 292,258" fill="none"/><line x1="56" y1="196" x2="109" y2="187"/><line x1="56" y1="196" x2="108" y2="232"/><line x1="109" y1="187" x2="108" y2="232"/><line x1="109" y1="187" x2="161" y2="189"/><line x1="161" y1="189" x2="158" y2="230"/><line x1="108" y1="232" x2="108" y2="263"/><line x1="158" y1="230" x2="207" y2="239"/><circle cx="56" cy="196" r="4.5"/><circle cx="109" cy="187" r="4.5"/><circle cx="161" cy="189" r="4.5"/><circle cx="108" cy="232" r="4.5"/><circle cx="158" cy="230" r="4.5"/><circle cx="207" cy="239" r="4.5"/><circle cx="108" cy="263" r="4.5"/></g></svg>
+    <svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false"><g stroke-width="2.4" stroke-opacity="0.28"><path d="M36,112 a26,26 0 0 1 0,-14 a44,44 0 0 1 34,-24 a36,36 0 0 1 72,-20 a42,42 0 0 1 108,-23 a24,24 0 0 1 138,-13 l14,26"/><path d="M204.0,112 a26,26 0 0 1 0,-14 a44,44 0 0 1 34,-24 a36,36 0 0 1 72,-20 a42,42 0 0 1 108,-23 a24,24 0 0 1 138,-13 l14,26"/><path d="M66,94 a11,11 0 1 1 16,-10 M110,86 a11,11 0 1 1 16,-10 M148,98 a11,11 0 1 1 16,-10 M234,94 a11,11 0 1 1 16,-10 M278,86 a11,11 0 1 1 16,-10 M316,98 a11,11 0 1 1 16,-10 " stroke-width="1.6"/></g><path d="M14,150 C90,104 180,92 262,108 C304,116 332,140 330,170 C328,196 304,210 282,200 C264,192 262,168 278,156 C214,150 120,158 14,150 Z" fill="currentColor" fill-opacity="0.12" stroke="none"/><path d="M8,201 C75,184 109,208 143,201 C210,184 244,208 277,201 C345,184 378,208 412,201" fill="none" stroke-width="2.5" stroke-opacity="0.3"/><path d="M8,221 C75,215 109,233 143,221 C210,215 244,233 277,221 C345,215 378,233 412,221" fill="none" stroke-width="1.8" stroke-opacity="0.18"/><path d="M322,128 C356,140 368,172 350,200 C336,222 306,228 290,208 C278,193 284,170 302,164" fill="none" stroke-width="2.2" stroke-opacity="0.30"/><g class="hero-nodes"><path d="M46,258 C122,288 222,288 290,254" fill="none"/><line x1="52" y1="192" x2="85" y2="201"/><line x1="52" y1="192" x2="76" y2="241"/><line x1="85" y1="201" x2="119" y2="195"/><line x1="119" y1="195" x2="154" y2="198"/><line x1="154" y1="198" x2="190" y2="210"/><line x1="190" y1="210" x2="153" y2="238"/><line x1="76" y1="241" x2="114" y2="247"/><line x1="114" y1="247" x2="153" y2="238"/><circle cx="52" cy="192" r="4"/><circle cx="85" cy="201" r="4"/><circle cx="119" cy="195" r="4"/><circle cx="154" cy="198" r="4"/><circle cx="190" cy="210" r="4"/><circle cx="76" cy="241" r="4"/><circle cx="114" cy="247" r="4"/><circle cx="153" cy="238" r="4"/></g></svg>
     <p class="eyebrow">AWS Certification</p>
     <h1>AWS Exam Cheat Sheets</h1>
     <p class="deck">One revision page for each AWS exam, built with SurfSense from the official exam guides. Each sheet covers the official domains and weights, key services, potential exam traps, and practice drills.</p>
@@ -464,6 +473,7 @@ main { flex: 1; }
 </div>
 </main>
 <footer class="site-footer">
+  <div class="footer-art" aria-hidden="true"><svg viewBox="0 0 720 44" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8,23 C125,13 184,27 243,23 C360,13 419,27 477,23 C595,13 653,27 712,23" stroke-width="1.8" stroke-opacity="0.35"/><path d="M8,32 C125,29 184,39 243,32 C360,29 419,39 477,32 C595,29 653,39 712,32" stroke-width="1.5" stroke-opacity="0.2"/><g class="hero-nodes" stroke-opacity="0.4"><line x1="560" y1="12" x2="592" y2="26"/><line x1="592" y1="26" x2="656" y2="28"/><line x1="624" y1="14" x2="656" y2="28"/><line x1="656" y1="28" x2="688" y2="16"/><line x1="592" y1="26" x2="576" y2="34"/><line x1="656" y1="28" x2="640" y2="36"/><line x1="576" y1="34" x2="640" y2="36"/><line x1="560" y1="12" x2="624" y2="14"/><circle cx="560" cy="12" r="3.2"/><circle cx="592" cy="26" r="3.2"/><circle cx="624" cy="14" r="3.2"/><circle cx="656" cy="28" r="3.2"/><circle cx="688" cy="16" r="3.2"/><circle cx="576" cy="34" r="3.2"/><circle cx="640" cy="36" r="3.2"/></g></svg></div>
   <div class="wrap footer-inner">
     <p class="footer-note">Made with <a href="https://www.surfsense.com" target="_blank" rel="noreferrer noopener">SurfSense</a>.</p>
     <span class="footer-brand" aria-hidden="true">
