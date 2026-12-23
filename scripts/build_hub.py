@@ -27,7 +27,7 @@ main { flex: 1; }
 style = style.replace("</style>", STICKY_CSS + "</style>", 1)
 HERO_CSS = """
 .hero { position: relative; overflow: hidden; }
-.hero-mark { position: absolute; right: -1.5rem; top: 50%; transform: translateY(-50%); width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
+.hero-mark { position: absolute; right: -1.5rem; top: 1rem; width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
 .hero-mark img { display: block; width: 100%; }
 .hero-mark .mark-dark { display: none; }
 :root[data-theme="dark"] .hero-mark .mark-light { display: none; }

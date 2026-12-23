@@ -46,7 +46,7 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .review + .domain { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
 .hero { position: relative; overflow: hidden; }
-.hero-mark { position: absolute; right: -1.5rem; top: 50%; transform: translateY(-50%); width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
+.hero-mark { position: absolute; right: -1.5rem; top: 1rem; width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
 .hero-mark img { display: block; width: 100%; }
 .hero-mark .mark-dark { display: none; }
 :root[data-theme="dark"] .hero-mark .mark-light { display: none; }
