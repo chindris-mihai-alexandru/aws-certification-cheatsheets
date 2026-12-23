@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 from hero_art import cloud_svg, footer_svg, hero_svg
+from inline_markdown import inline_html
 from transcript import transcript_html
 
 HERE = Path(__file__).resolve().parents[1]
@@ -235,8 +236,8 @@ fc_path = SRC_DIR / "flashcards.md"
 if fc_path.exists():
     fc = re.findall(r"\*\*(\d+)\. (.*?)\*\*\n\n(.*?)(?=\n\n\*\*\d+\.|\Z)", fc_path.read_text(), re.S)
     items = "".join(
-        f'<li><p class="card-q">{n}. {esc(q.strip())}</p>'
-        f'<details><summary>Answer</summary><p>{esc(a.strip())}</p></details></li>'
+        f'<li><p class="card-q">{n}. {inline_html(q.strip())}</p>'
+        f'<details><summary>Answer</summary><p>{inline_html(a.strip())}</p></details></li>'
         for n, q, a in fc
     )
     artifacts_blocks.append(_domain_section("08", "flashcards", "Flashcards", f"{len(fc)} cards", f'<ol class="cards">{items}</ol>'))
@@ -248,8 +249,8 @@ if qz_path.exists():
     for n, q, opts, ans in quiz:
         olist = [o[2:].strip() for o in opts.strip().splitlines()]
         ohtml = "".join(f"<li>{esc(o)}</li>" for o in olist)
-        items.append(f'<li><p class="quiz-q">{n}. {esc(q.strip())}</p><ul class="options">{ohtml}</ul>'
-                     f'<details><summary>Answer</summary><p>{esc(ans.strip())}</p></details></li>')
+        items.append(f'<li><p class="quiz-q">{n}. {inline_html(q.strip())}</p><ul class="options">{ohtml}</ul>'
+                     f'<details><summary>Answer</summary><p>{inline_html(ans.strip())}</p></details></li>')
     artifacts_blocks.append(_domain_section("09", "practice-quiz", "Practice quiz", f"{len(quiz)} questions", f'<ol class="quizlist">{"".join(items)}</ol>'))
     toc_new.append((f"{len(quiz)} questions", '<li><a href="#practice-quiz"><span class="toc-num">09</span><span class="toc-label">Practice quiz</span><span class="toc-weight">%s</span></a></li>' % f"{len(quiz)} questions"))
 mp3_path = HERE / "aif-c01" / "aif-c01-podcast.mp3"

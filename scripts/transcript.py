@@ -2,6 +2,8 @@
 import html
 import re
 
+from inline_markdown import inline_html
+
 _SPEAKER = re.compile(r"\*\*([^*]+):\*\*\s*(.*)")
 
 
@@ -14,12 +16,11 @@ def transcript_html(md: str) -> str:
             continue
         match = _SPEAKER.match(line)
         if match:
-            text = re.sub(r"\*\*([^*]+)\*\*", r"\1", match.group(2))
-            turns.append((match.group(1).strip(), [text]))
+            turns.append((match.group(1).strip(), [match.group(2).strip()]))
         elif turns:
-            turns[-1][1].append(re.sub(r"\*\*([^*]+)\*\*", r"\1", line))
+            turns[-1][1].append(line)
     paras = "".join(
-        f'<p><strong>{html.escape(speaker)}:</strong> {html.escape(" ".join(parts).strip())}</p>'
+        f'<p><strong>{html.escape(speaker)}:</strong> {inline_html(" ".join(parts).strip())}</p>'
         for speaker, parts in turns
         if " ".join(parts).strip()
     )

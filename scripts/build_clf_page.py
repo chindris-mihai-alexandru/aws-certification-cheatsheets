@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from hero_art import cloud_svg, hero_svg
+from inline_markdown import inline_html
 from transcript import transcript_html
 
 HERE = Path(__file__).resolve().parents[1]
@@ -122,9 +123,9 @@ def esc(s):
 def term_li(name, text, pick):
     chunks = []
     if text:
-        chunks.append(text)
+        chunks.append(inline_html(text))
     if pick:
-        chunks.append(f'<em>{esc(pick)}</em>' if not pick.startswith(("Pick", "Drill", "Trap")) else esc(pick))
+        chunks.append(f'<em>{inline_html(pick)}</em>' if not pick.startswith(("Pick", "Drill", "Trap")) else inline_html(pick))
     body = " ".join(chunks)
     return f'<li><span class="term">{esc(name)}</span><span class="def">{body}</span></li>'
 
@@ -179,11 +180,11 @@ for num, label, weight, key in DOMAINS:
 # traps
 trap_items = []
 for it in sections["Exam Traps (Easy-to-Confuse Pairs)"]:
-    lead = esc(it["name"]) + (f": {esc(it['text'])}" if it["text"] else "")
+    lead = esc(it["name"]) + (f": {inline_html(it['text'])}" if it["text"] else "")
     subs = "".join(
-        f'<span class="trap-sub">{esc(s["name"])}: {esc(s["text"])}</span>' for s in it["subs"]
+        f'<span class="trap-sub">{esc(s["name"])}: {inline_html(s["text"])}</span>' for s in it["subs"]
     )
-    pick = f'<span class="trap-sub"><em>{esc(it["pick"])}</em></span>' if it["pick"] else ""
+    pick = f'<span class="trap-sub"><em>{inline_html(it["pick"])}</em></span>' if it["pick"] else ""
     trap_items.append(f"<li><strong>{lead}</strong>{subs}{pick}</li>")
 traps_html = "\n".join(trap_items)
 
@@ -208,8 +209,8 @@ fc = [(n, q.strip(), a.strip().replace("\n", " ")) for n, q, a in fc]
 fc = [(n, q, a.replace("It does not manage the underlying OS or network configuration.",
                        "The platform underneath is managed for you.")) for n, q, a in fc]
 cards_html = "\n".join(
-    f'<li><p class="card-q">{n}. {esc(q)}</p>'
-    f'<details><summary>Answer</summary><p>{esc(a)}</p></details></li>'
+    f'<li><p class="card-q">{n}. {inline_html(q)}</p>'
+    f'<details><summary>Answer</summary><p>{inline_html(a)}</p></details></li>'
     for n, q, a in fc
 )
 
@@ -223,9 +224,9 @@ for n, q, opts, ans in quiz:
         ans = "AWS Application Migration Service (MGN)"
     opts_html = "".join(f"<li>{esc(o)}</li>" for o in opts)
     quiz_items.append(
-        f'<li><p class="quiz-q">{n}. {esc(q.strip())}</p>'
+        f'<li><p class="quiz-q">{n}. {inline_html(q.strip())}</p>'
         f'<ul class="options">{opts_html}</ul>'
-        f'<details><summary>Answer</summary><p>{esc(ans.strip())}</p></details></li>'
+        f'<details><summary>Answer</summary><p>{inline_html(ans.strip())}</p></details></li>'
     )
 quiz_html = "\n".join(quiz_items)
 
