@@ -20,7 +20,7 @@ footer = grab(r'<footer class="site-footer">.*?</footer>', "footer")
 toggle_script = grab(r"<script>\n\(\(\) => \{\n  const root.*?</script>", "toggle script")
 
 STICKY_CSS = """
-body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
 """
 style = style.replace("</style>", STICKY_CSS + "</style>", 1)

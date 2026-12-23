@@ -349,7 +349,7 @@ h2 {
 .res-links li { border-bottom: 1px solid var(--border); padding: .6rem 0; }
 .res-note { display: block; margin-top: .15rem; font-size: .85rem; color: var(--muted); }
 
-body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
 
 .hero { position: relative; overflow: hidden; }
@@ -381,6 +381,7 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .footer-art svg { display: block; width: 100%; height: auto; }
 .footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
 .review { position: relative; overflow: hidden; }
+.wrap + .review { margin-top: 0; }
 .band-art { position: absolute; right: 1rem; top: 2.75rem; width: 210px; opacity: .95; pointer-events: none; }
 .band-art svg { display: block; width: 100%; height: auto; }
 .band-art .hero-nodes circle { fill: currentColor; stroke: none; }
@@ -396,6 +397,7 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .domains > .domain:last-child { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.wrap:has(+ .review) .domains > .domain:last-child { margin-bottom: 0; }
 
 .transcript { margin-top: .75rem; max-width: 34rem; }
 .transcript summary { font-size: .85rem; color: var(--muted); width: fit-content; }

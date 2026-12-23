@@ -75,6 +75,20 @@ page = re.sub(r"(\.footer-art \{[^}]*padding-top: )1\.25rem", r"\g<1>.5rem", pag
 page = re.sub(r"\n  html \{ scroll-behavior: auto; \}\n  \* \{ transition-duration: \.01ms !important; \}\n\}", "", page)
 page = re.sub(r"(\.(?:podcast-note|res-intro) \{[^}]*max-width: )52rem", r"\g<1>44rem", page)
 page = re.sub(r"(details p \{[^}]*max-width: )52rem", r"\g<1>44rem", page)
+page = re.sub(r"(body \{ min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column);(\s*\})", r"\1; overflow-x: clip;\2", page, count=1)
+if ".wrap + .review" not in page:
+    page = page.replace(
+        ".review { position: relative; overflow: hidden; }",
+        ".review { position: relative; overflow: hidden; }\n.wrap + .review { margin-top: 0; }",
+        1,
+    )
+if ".wrap:has(+ .review)" not in page:
+    page = page.replace(
+        ".domains > .domain:last-child { margin-bottom: clamp(2.5rem, 5vw, 4rem); }",
+        ".domains > .domain:last-child { margin-bottom: clamp(2.5rem, 5vw, 4rem); }\n"
+        ".wrap:has(+ .review) .domains > .domain:last-child { margin-bottom: 0; }",
+        1,
+    )
 # One brand credit per page region: the header wordmark is the identity, the
 # footer note is the credit. The duplicate footer logo span is dropped.
 page = re.sub(r'\s*<span class="footer-brand"[^>]*>.*?</span>', "", page, flags=re.S)
@@ -100,7 +114,7 @@ if "twitter:image" not in page:
     )
 
 STICKY_CSS = """
-body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
 """
 # A previous run inserted RES_CSS into the noscript style (the first </style>);
@@ -140,6 +154,8 @@ FOOTER_BAND_CSS = """
 .footer-art svg { display: block; width: 100%; height: auto; }
 .footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
 .review { position: relative; overflow: hidden; }
+.wrap + .review { margin-top: 0; } /* band follows a padded wrap: its padding already spaces both sides equally */
+.wrap:has(+ .review) .domains > .domain:last-child { margin-bottom: 0; }
 .band-art { position: absolute; right: 1rem; top: 2.75rem; width: 210px; opacity: .95; pointer-events: none; }
 .band-art svg { display: block; width: 100%; height: auto; }
 .band-art .hero-nodes circle { fill: currentColor; stroke: none; }
