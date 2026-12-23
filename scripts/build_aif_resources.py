@@ -226,6 +226,10 @@ if mp3_path.exists():
     inner = ('<p class="podcast-note">A two-host walk-through of the five AIF-C01 domains and the pairs the exam loves to test.</p>'
              '<audio controls preload="metadata" src="aif-c01-podcast.mp3">'
              'Your browser does not support audio playback. <a href="aif-c01-podcast.mp3">Download the MP3</a>.</audio>')
+    if (HERE / "aif-c01" / "aif-c01-podcast-short.mp3").exists():
+        inner += ('<details class="podcast-short"><summary>Short version (about 3 minutes)</summary>'
+                  '<audio controls preload="metadata" src="aif-c01-podcast-short.mp3">'
+                  'Your browser does not support audio playback. <a href="aif-c01-podcast-short.mp3">Download the MP3</a>.</audio></details>')
     artifacts_blocks.append(_domain_section("10", "podcast", "Podcast", label, inner))
     toc_new.append((label, '<li><a href="#podcast"><span class="toc-num">10</span><span class="toc-label">Podcast</span><span class="toc-weight">%s</span></a></li>' % label))
 
@@ -233,6 +237,9 @@ if artifacts_blocks:
     if ".cards" not in page:
         j = _main_style_end(page)
         page = page[:j] + ARTIFACTS_CSS + page[j:]
+    if ".podcast-short" not in page:
+        j = _main_style_end(page)
+        page = page[:j] + "\n.podcast-short { margin-top: 1rem; max-width: 34rem; }\n.podcast-short summary { font-size: .85rem; }\n" + page[j:]
     block = ("<!-- artifacts:aif-c01:start -->\n<div class=\"wrap\"><div class=\"domains\">\n"
              + "\n".join(artifacts_blocks) + "\n</div></div>\n<!-- artifacts:aif-c01:end -->")
     if "<!-- artifacts:aif-c01:start -->" in page:
