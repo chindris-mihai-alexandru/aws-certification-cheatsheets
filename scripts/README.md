@@ -17,3 +17,5 @@ Inputs:
 - `assets/`: SurfSense mark PNGs used by the README and the hero watermark.
 - `clf-c02/clf-c02-weak-spot-drills.mp3`: full-length podcast audio (regenerated in SurfSense, then copied here).
 - `clf-c02/clf-c02-podcast-short.mp3`: short podcast version, included by the CLF builder only when the file exists.
+- `clf-c02/source/podcast-*.md`, `aif-c01/source/podcast-*.md`: podcast scripts, rendered as transcripts by the shared `scripts/transcript.py`.
+- `assets/og.png`: link-unfurl image; regenerate with `scripts/build_og_image.py` then `rsvg-convert -w 1200 -h 630 assets/og.svg -o assets/og.png`.

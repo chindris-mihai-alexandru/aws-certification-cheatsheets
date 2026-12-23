@@ -42,14 +42,14 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .podcast-note { color: var(--muted); font-size: .9rem; max-width: 52rem; }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-.review + .domain { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
+.review + .domain { margin-top: 0; padding-top: calc(clamp(2.5rem, 5vw, 4rem) * 2); border-top: 0; }
 .hero { position: relative; overflow: hidden; }
 .hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
 .hero-art .hero-nodes circle { fill: currentColor; stroke: none; }
 .hero > :not(.hero-art) { position: relative; }
 @media (max-width: 860px) { .hero-art { width: 240px; right: -.5rem; opacity: .7; } }
 @media print { .hero-art { display: none; } }
-.footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: 1.25rem; }
+.footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: .5rem; }
 .footer-art svg { display: block; width: 100%; height: auto; }
 .footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
 .review { position: relative; overflow: hidden; }

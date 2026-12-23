@@ -66,6 +66,8 @@ assert n == 1, "deck not found"
 page = re.sub(r'\s*<div class="wrap footer-inner">.*?</div>', "", page, flags=re.S)
 page = re.sub(r"\.(footer-inner|footer-note|wordmark--small)\s*\{[^}]*\}\n?", "", page)
 page = re.sub(r'[^\n]*<meta name="robots"[^>]*>\n?', "", page)
+page = re.sub(r"(\.site-footer \{[^}]*padding: )2rem 0 2\.5rem", r"\g<1>1rem 0 2rem", page)
+page = re.sub(r"(\.footer-art \{[^}]*padding-top: )1\.25rem", r"\g<1>.5rem", page, count=1)
 # One brand credit per page region: the header wordmark is the identity, the
 # footer note is the credit. The duplicate footer logo span is dropped.
 page = re.sub(r'\s*<span class="footer-brand"[^>]*>.*?</span>', "", page, flags=re.S)
@@ -127,7 +129,7 @@ else:
     page = re.sub(r'<svg class="hero-art".*?</svg>', lambda m: hero_svg("aif-c01"), page, count=1, flags=re.S)
 
 FOOTER_BAND_CSS = """
-.footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: 1.25rem; }
+.footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: .5rem; }
 .footer-art svg { display: block; width: 100%; height: auto; }
 .footer-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .55; }
 .review { position: relative; overflow: hidden; }
