@@ -82,8 +82,8 @@ def _mesh(blobs, seed, step, clip_y, max_dist=44, fill_opacity=0.05, boundary_n=
     return f'<g class="hero-nodes">{"".join(parts)}</g>'
 
 _HERO_BLOBS = [
-    (210, 160, 185, 40),
-    (115, 128, 34, 34), (190, 104, 48, 48), (268, 120, 40, 40), (322, 140, 26, 26),
+    (210, 162, 185, 32),
+    (115, 132, 32, 32), (190, 112, 46, 46), (268, 124, 38, 38), (322, 142, 24, 24),
 ]
 
 def _trail(seed, x0=330, y0=150):
@@ -98,19 +98,19 @@ def _trail(seed, x0=330, y0=150):
     return f'<g class="hero-nodes">{"".join(parts)}</g>'
 
 def hero_svg(variant: str) -> str:
-    step = {"hub": 26, "clf-c02": 20, "aif-c01": 18}[variant]
+    step = {"hub": 34, "clf-c02": 30, "aif-c01": 28}[variant]
     seed = {"hub": 3, "clf-c02": 5, "aif-c01": 8}[variant]
     return (
         '<svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" '
         'stroke-linecap="round" aria-hidden="true" focusable="false">'
-        f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196, fill_opacity=0.09, boundary_n=0.15)}{_trail(seed)}</g>'
+        f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196, max_dist=62, fill_opacity=0.05, boundary_n=0.12)}{_trail(seed)}</g>'
         "</svg>"
     )
 
 def cloud_svg() -> str:
-    blobs = [(170, 80, 115, 26), (92, 66, 27, 27), (146, 48, 36, 36), (222, 62, 30, 30), (266, 80, 18, 18)]
+    blobs = [(170, 82, 115, 22), (92, 68, 26, 26), (146, 52, 34, 34), (222, 64, 28, 28), (266, 82, 17, 17)]
     return ('<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-linecap="round" '
-            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 17, clip_y=98, max_dist=40, fill_opacity=0.08, boundary_n=0.18) + "</svg>")
+            'aria-hidden="true" focusable="false">' + _mesh(blobs, 11, 22, clip_y=100, max_dist=52, fill_opacity=0.05, boundary_n=0.12) + "</svg>")
 
 def footer_svg() -> str:
     blobs = []
