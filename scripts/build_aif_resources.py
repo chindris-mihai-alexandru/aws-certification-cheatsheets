@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+from hero_art import hero_svg
+
 HERE = Path(__file__).resolve().parents[1]
 PAGE = HERE / "aif-c01" / "index.html"
 RES = json.loads((HERE / "resources.json").read_text())["aif-c01"]
@@ -81,27 +83,22 @@ elif "100dvh" not in page:
     j = _main_style_end(page)
     page = page[:j] + STICKY_CSS + page[j:]
 
-HERO_CSS = """
+ART_CSS = """
 .hero { position: relative; overflow: hidden; }
-.hero-mark { position: absolute; right: -1.5rem; top: 1rem; width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
-.hero-mark img { display: block; width: 100%; }
-.hero-mark .mark-dark { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-light { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-mark .mark-light { display: none; }
-  :root:not([data-theme="light"]) .hero-mark .mark-dark { display: block; }
-}
-@media (max-width: 860px) { .hero-mark { opacity: .08; width: 170px; right: -2rem; } }
-@media print { .hero-mark { display: none; } }
+.hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
+.hero-art .hero-nodes { stroke-opacity: .28; }
+.hero-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .5; }
+@media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
+@media print { .hero-art { display: none; } }
 """
-HERO_MARKUP = ('<span class="hero-mark" aria-hidden="true">'
-               '<img class="mark-light" src="../assets/surfsense-mark-light.png" alt="">'
-               '<img class="mark-dark" src="../assets/surfsense-mark-dark.png" alt=""></span>')
-if "hero-mark" not in page:
+# Replace any previous PNG watermark (markup + CSS lines) with the SVG component.
+page = re.sub(r'<span class="hero-mark".*?</span>', "", page, flags=re.S)
+page = re.sub(r"[^\n]*\.hero-mark[^\n]*\n", "", page)
+page = re.sub(r"[^\n]*\.mark-(?:light|dark)[^\n]*\n", "", page)
+if "hero-art" not in page:
     j = _main_style_end(page)
-    page = page[:j] + HERO_CSS + page[j:]
-    page = page.replace('<section class="hero">', '<section class="hero">\n    ' + HERO_MARKUP, 1)
+    page = page[:j] + ART_CSS + page[j:]
+    page = page.replace('<section class="hero">', '<section class="hero">\n    ' + hero_svg("aif-c01"), 1)
 
 TOC_ROW = ('<li><a href="#resources-used-to-prep"><span class="toc-num">06</span>'
            '<span class="toc-label">Resources used to prep</span>'
@@ -120,6 +117,86 @@ if "<!-- resources:aif-c01:start -->" in page:
 else:
     page, n = re.subn(r'(</section>\s*)(</div>\s*</div>\s*<section class="review")', r"\1" + SECTION + r"\2", page, count=1)
     assert n == 1, "insertion point before the traps band not found"
+
+ARTIFACTS_CSS = """
+.cards, .quizlist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.cards li, .quizlist li { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.card-q, .quiz-q { margin: 0; font-weight: 600; font-size: .95rem; line-height: 1.45; }
+.cards p, .quizlist p { margin: .5rem 0 0; }
+details { margin-top: .5rem; }
+summary { cursor: pointer; font-size: .8rem; color: var(--muted); width: fit-content; }
+summary:hover { color: var(--ink); }
+details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width: 52rem; }
+.options { margin: .5rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; }
+.options li { padding: .15rem 0; border: 0; }
+.options li::before { content: "– "; color: var(--border-strong); }
+audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
+.podcast-note { color: var(--muted); font-size: .9rem; max-width: 52rem; }
+@media print { details:not([open]) > :not(summary) { display: block; } }
+"""
+
+SRC_DIR = HERE / "aif-c01" / "source"
+def _domain_section(num, sid, label, weight, inner):
+    return (f'<section class="domain" aria-labelledby="{sid}">'
+            f'<div class="domain-head"><span class="domain-num">{num}</span>'
+            f'<h2 id="{sid}">{label}</h2><span class="weight">{weight}</span></div>{inner}</section>')
+
+artifacts_blocks = []
+toc_new = []
+fc_path = SRC_DIR / "flashcards.md"
+if fc_path.exists():
+    fc = re.findall(r"\*\*(\d+)\. (.*?)\*\*\n\n(.*?)(?=\n\n\*\*\d+\.|\Z)", fc_path.read_text(), re.S)
+    items = "".join(
+        f'<li><p class="card-q">{n}. {esc(q.strip())}</p>'
+        f'<details><summary>Answer</summary><p>{esc(a.strip())}</p></details></li>'
+        for n, q, a in fc
+    )
+    artifacts_blocks.append(_domain_section("08", "flashcards", "Flashcards", f"{len(fc)} cards", f'<ol class="cards">{items}</ol>'))
+    toc_new.append((f"{len(fc)} cards", '<li><a href="#flashcards"><span class="toc-num">08</span><span class="toc-label">Flashcards</span><span class="toc-weight">%s</span></a></li>' % f"{len(fc)} cards"))
+qz_path = SRC_DIR / "quiz.md"
+if qz_path.exists():
+    quiz = re.findall(r"\*\*(\d+)\. ([^\n]*)\*\*\n\n((?:- [^\n]*\n)+)\n_Answer: ([^\n]*?)_(?:\n|\Z)", qz_path.read_text())
+    items = []
+    for n, q, opts, ans in quiz:
+        olist = [o[2:].strip() for o in opts.strip().splitlines()]
+        ohtml = "".join(f"<li>{esc(o)}</li>" for o in olist)
+        items.append(f'<li><p class="quiz-q">{n}. {esc(q.strip())}</p><ul class="options">{ohtml}</ul>'
+                     f'<details><summary>Answer</summary><p>{esc(ans.strip())}</p></details></li>')
+    artifacts_blocks.append(_domain_section("09", "practice-quiz", "Practice quiz", f"{len(quiz)} questions", f'<ol class="quizlist">{"".join(items)}</ol>'))
+    toc_new.append((f"{len(quiz)} questions", '<li><a href="#practice-quiz"><span class="toc-num">09</span><span class="toc-label">Practice quiz</span><span class="toc-weight">%s</span></a></li>' % f"{len(quiz)} questions"))
+mp3_path = HERE / "aif-c01" / "aif-c01-podcast.mp3"
+if mp3_path.exists():
+    label = "Audio"
+    try:
+        import subprocess
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                              "-of", "csv=p=0", str(mp3_path)], capture_output=True, text=True, timeout=20).stdout.strip()
+        secs = int(float(out))
+        label = f"{secs // 60}:{secs % 60:02d}"
+    except Exception:
+        pass
+    inner = ('<p class="podcast-note">A two-host walk-through of the five AIF-C01 domains and the pairs the exam loves to test.</p>'
+             '<audio controls preload="metadata" src="aif-c01-podcast.mp3">'
+             'Your browser does not support audio playback. <a href="aif-c01-podcast.mp3">Download the MP3</a>.</audio>')
+    artifacts_blocks.append(_domain_section("10", "podcast", "Podcast", label, inner))
+    toc_new.append((label, '<li><a href="#podcast"><span class="toc-num">10</span><span class="toc-label">Podcast</span><span class="toc-weight">%s</span></a></li>' % label))
+
+if artifacts_blocks:
+    if ".cards" not in page:
+        j = _main_style_end(page)
+        page = page[:j] + ARTIFACTS_CSS + page[j:]
+    block = ("<!-- artifacts:aif-c01:start -->\n<div class=\"wrap\"><div class=\"domains\">\n"
+             + "\n".join(artifacts_blocks) + "\n</div></div>\n<!-- artifacts:aif-c01:end -->")
+    if "<!-- artifacts:aif-c01:start -->" in page:
+        page, n = re.subn(r"<!-- artifacts:aif-c01:start -->.*?<!-- artifacts:aif-c01:end -->", block, page, flags=re.S)
+        assert n == 1, "artifacts markers malformed"
+    else:
+        page = page.replace("</main>", block + "\n</main>", 1)
+    if 'href="#flashcards"' not in page:
+        m = re.search(r'(<li><a href="#exam-traps">.*?</li>)', page, re.S)
+        assert m, "exam-traps TOC row not found for artifacts"
+        rows = "\n      ".join(row for _, row in toc_new)
+        page = page.replace(m.group(1), m.group(1) + "\n      " + rows, 1)
 
 PAGE.write_text(page)
 print("aif page updated:", PAGE, "bytes:", len(page))

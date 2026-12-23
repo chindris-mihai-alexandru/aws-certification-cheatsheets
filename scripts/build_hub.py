@@ -3,6 +3,8 @@
 import re
 from pathlib import Path
 
+from hero_art import hero_svg
+
 HERE = Path(__file__).resolve().parents[1]
 SRC = (HERE / "aif-c01" / "index.html").read_text()
 
@@ -25,21 +27,16 @@ body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: col
 main { flex: 1; }
 """
 style = style.replace("</style>", STICKY_CSS + "</style>", 1)
-HERO_CSS = """
+ART_CSS = """
 .hero { position: relative; overflow: hidden; }
-.hero-mark { position: absolute; right: -1.5rem; top: 1rem; width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
-.hero-mark img { display: block; width: 100%; }
-.hero-mark .mark-dark { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-light { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-mark .mark-light { display: none; }
-  :root:not([data-theme="light"]) .hero-mark .mark-dark { display: block; }
-}
-@media (max-width: 860px) { .hero-mark { opacity: .08; width: 170px; right: -2rem; } }
-@media print { .hero-mark { display: none; } }
+.hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
+.hero-art .hero-nodes { stroke-opacity: .28; }
+.hero-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .5; }
+@media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
+@media print { .hero-art { display: none; } }
 """
-style = style.replace("</style>", HERO_CSS + "</style>", 1)
+if ".hero-art" not in style:
+    style = style.replace("</style>", ART_CSS + "</style>", 1)
 toggle_script = toggle_script.replace("surfsense-aif-theme", "surfsense-hub-theme")
 
 PAGE = f"""<!doctype html>
@@ -81,7 +78,7 @@ PAGE = f"""<!doctype html>
 <main id="main">
 <div class="wrap">
   <section class="hero">
-    <span class="hero-mark" aria-hidden="true"><img class="mark-light" src="assets/surfsense-mark-light.png" alt=""><img class="mark-dark" src="assets/surfsense-mark-dark.png" alt=""></span>
+    {hero_svg("hub")}
     <p class="eyebrow">AWS Certification</p>
     <h1>AWS Exam Cheat Sheets</h1>
     <p class="deck">One revision page for each AWS exam, built with SurfSense from the official exam guides. Each sheet covers the official domains and weights, key services, potential exam traps, and practice drills.</p>

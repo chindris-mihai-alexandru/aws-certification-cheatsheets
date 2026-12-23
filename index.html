@@ -372,33 +372,33 @@ body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: col
 main { flex: 1; }
 
 .hero { position: relative; overflow: hidden; }
-.hero-mark { position: absolute; right: -1.5rem; top: 50%; transform: translateY(-50%); width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
-.hero-mark img { display: block; width: 100%; }
-.hero-mark .mark-dark { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-light { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-dark { display: block; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-mark .mark-light { display: none; }
-  :root:not([data-theme="light"]) .hero-mark .mark-dark { display: block; }
 }
-@media (max-width: 860px) { .hero-mark { opacity: .08; width: 170px; right: -2rem; } }
-@media print { .hero-mark { display: none; } }
+
+.cards, .quizlist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.cards li, .quizlist li { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.card-q, .quiz-q { margin: 0; font-weight: 600; font-size: .95rem; line-height: 1.45; }
+.cards p, .quizlist p { margin: .5rem 0 0; }
+details { margin-top: .5rem; }
+summary { cursor: pointer; font-size: .8rem; color: var(--muted); width: fit-content; }
+summary:hover { color: var(--ink); }
+details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width: 52rem; }
+.options { margin: .5rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; }
+.options li { padding: .15rem 0; border: 0; }
+.options li::before { content: "– "; color: var(--border-strong); }
+audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
+.podcast-note { color: var(--muted); font-size: .9rem; max-width: 52rem; }
+@media print { details:not([open]) > :not(summary) { display: block; } }
+
+.hero { position: relative; overflow: hidden; }
+.hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
+.hero-art .hero-nodes { stroke-opacity: .28; }
+.hero-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .5; }
+@media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
+@media print { .hero-art { display: none; } }
 
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; }
-
-.hero { position: relative; overflow: hidden; }
-.hero-mark { position: absolute; right: -1.5rem; top: 1rem; width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
-.hero-mark img { display: block; width: 100%; }
-.hero-mark .mark-dark { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-light { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-mark .mark-light { display: none; }
-  :root:not([data-theme="light"]) .hero-mark .mark-dark { display: block; }
-}
-@media (max-width: 860px) { .hero-mark { opacity: .08; width: 170px; right: -2rem; } }
-@media print { .hero-mark { display: none; } }
 </style>
 </head>
 <body>
@@ -445,7 +445,7 @@ main { flex: 1; }
 <main id="main">
 <div class="wrap">
   <section class="hero">
-    <span class="hero-mark" aria-hidden="true"><img class="mark-light" src="assets/surfsense-mark-light.png" alt=""><img class="mark-dark" src="assets/surfsense-mark-dark.png" alt=""></span>
+    <svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false"><g stroke-width="2.5" stroke-opacity="0.30"><path d="M38,118 C20,96 30,66 58,62 C58,38 84,24 104,36 C116,18 144,18 156,38 C176,28 198,44 196,68 C214,76 218,98 204,114"/><path d="M382,118 C400,96 390,66 362,62 C362,38 336,24 316,36 C304,18 276,18 264,38 C244,28 222,44 224,68 C206,76 202,98 216,114"/></g><path d="M18,142 C110,96 210,88 296,116 C250,132 150,150 18,142 Z" fill="currentColor" fill-opacity="0.10"/><path d="M10,174 C77,152 110,184 143,174 C210,152 243,184 277,174 C343,152 377,184 410,174" fill="none" stroke-width="3" stroke-opacity="0.34"/><path d="M10,192 C77,184 110,208 143,192 C210,184 243,208 277,192 C343,184 377,208 410,192" fill="none" stroke-width="2" stroke-opacity="0.22"/><path d="M318,120 C356,128 372,164 356,196 C344,220 314,228 296,210 C282,196 286,172 304,166" fill="none" stroke-width="2.5" stroke-opacity="0.3"/><g class="hero-nodes"><path d="M52,262 C120,292 220,292 292,258" fill="none"/><line x1="56" y1="196" x2="109" y2="187"/><line x1="56" y1="196" x2="108" y2="232"/><line x1="109" y1="187" x2="108" y2="232"/><line x1="109" y1="187" x2="161" y2="189"/><line x1="161" y1="189" x2="158" y2="230"/><line x1="108" y1="232" x2="108" y2="263"/><line x1="158" y1="230" x2="207" y2="239"/><circle cx="56" cy="196" r="4.5"/><circle cx="109" cy="187" r="4.5"/><circle cx="161" cy="189" r="4.5"/><circle cx="108" cy="232" r="4.5"/><circle cx="158" cy="230" r="4.5"/><circle cx="207" cy="239" r="4.5"/><circle cx="108" cy="263" r="4.5"/></g></svg>
     <p class="eyebrow">AWS Certification</p>
     <h1>AWS Exam Cheat Sheets</h1>
     <p class="deck">One revision page for each AWS exam, built with SurfSense from the official exam guides. Each sheet covers the official domains and weights, key services, potential exam traps, and practice drills.</p>

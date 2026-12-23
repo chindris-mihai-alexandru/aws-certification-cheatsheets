@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from hero_art import hero_svg
+
 HERE = Path(__file__).resolve().parents[1]
 AIF = (HERE / "aif-c01" / "index.html").read_text()
 SITE = HERE / "clf-c02"
@@ -46,17 +48,11 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .review + .domain { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
 .hero { position: relative; overflow: hidden; }
-.hero-mark { position: absolute; right: -1.5rem; top: 1rem; width: clamp(200px, 28vw, 340px); opacity: .13; pointer-events: none; }
-.hero-mark img { display: block; width: 100%; }
-.hero-mark .mark-dark { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-light { display: none; }
-:root[data-theme="dark"] .hero-mark .mark-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-mark .mark-light { display: none; }
-  :root:not([data-theme="light"]) .hero-mark .mark-dark { display: block; }
-}
-@media (max-width: 860px) { .hero-mark { opacity: .08; width: 170px; right: -2rem; } }
-@media print { .hero-mark { display: none; } }
+.hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
+.hero-art .hero-nodes { stroke-opacity: .28; }
+.hero-art .hero-nodes circle { fill: currentColor; stroke: none; fill-opacity: .5; }
+@media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
+@media print { .hero-art { display: none; } }
 .podcast-short { margin-top: 1rem; max-width: 34rem; }
 .podcast-short summary { font-size: .85rem; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
@@ -288,7 +284,7 @@ PAGE = f"""<!doctype html>
 <main id="main">
 <div class="wrap">
   <section class="hero">
-    <span class="hero-mark" aria-hidden="true"><img class="mark-light" src="../assets/surfsense-mark-light.png" alt=""><img class="mark-dark" src="../assets/surfsense-mark-dark.png" alt=""></span>
+    {hero_svg("clf-c02")}
     <p class="eyebrow"><a href="../">All AWS exams</a></p>
     <p class="eyebrow">AWS Certified Cloud Practitioner · CLF-C02</p>
     <h1>CLF-C02 Cheat Sheet</h1>
