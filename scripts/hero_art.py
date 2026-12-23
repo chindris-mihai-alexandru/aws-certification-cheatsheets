@@ -16,9 +16,13 @@ def _depth(x, y, blobs):
 
 def _dedupe(pts, min_dist=10):
     kept = []
-    for px, py in pts:
-        if all((px - qx) ** 2 + (py - qy) ** 2 >= min_dist ** 2 for qx, qy in kept):
-            kept.append((px, py))
+    for p in pts:
+        px, py = p[0], p[1]
+        hit = next((i for i, q in enumerate(kept) if (px - q[0]) ** 2 + (py - q[1]) ** 2 < min_dist ** 2), None)
+        if hit is None:
+            kept.append(p)
+        elif len(p) > 2 and p[2] > kept[hit][2]:
+            kept[hit] = p
     return kept
 
 def _mesh_layer(blobs, seed, step, opacity_scale=1.0):
