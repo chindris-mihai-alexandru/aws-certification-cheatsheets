@@ -94,7 +94,7 @@ def _trail(seed, x0=330, y0=150):
     return f'<g class="hero-nodes">{"".join(parts)}</g>'
 
 def hero_svg(variant: str) -> str:
-    step = {"hub": 29, "clf-c02": 24, "aif-c01": 21}[variant]
+    step = {"hub": 26, "clf-c02": 20, "aif-c01": 18}[variant]
     seed = {"hub": 3, "clf-c02": 5, "aif-c01": 8}[variant]
     return (
         '<svg class="hero-art" viewBox="0 0 420 300" fill="none" stroke="currentColor" '
