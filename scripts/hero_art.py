@@ -124,7 +124,7 @@ def hero_svg(variant: str) -> str:
     step = {"hub": 34, "clf-c02": 30, "aif-c01": 28}[variant]
     seed = {"hub": 3, "clf-c02": 5, "aif-c01": 8}[variant]
     return (
-        '<svg class="hero-art" viewBox="-30 -15 480 235" fill="none" stroke="currentColor" '
+        '<svg class="hero-art" viewBox="-30 -15 505 235" fill="none" stroke="currentColor" '
         'stroke-linecap="round" aria-hidden="true" focusable="false">'
         f'<g class="drift-a">{_mesh(_HERO_BLOBS, seed, step, clip_y=196, max_dist=62, fill_opacity=0.05)}{_trail(seed)}</g>'
         "</svg>"

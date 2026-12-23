@@ -65,6 +65,10 @@ page, n = re.subn(r'<p class="deck">.*?</p>', f'<p class="deck">{DECK}</p>', pag
 assert n == 1, "deck not found"
 page, n = re.subn(r'<p class="footer-note">.*?</p>', f'<p class="footer-note">{FOOTER_NOTE}</p>', page, count=1, flags=re.S)
 assert n == 1, "footer note not found"
+# One brand credit per page region: the header wordmark is the identity, the
+# footer note is the credit. The duplicate footer logo span is dropped.
+page = re.sub(r'\s*<span class="footer-brand"[^>]*>.*?</span>', "", page, flags=re.S)
+page = re.sub(r"[^\n]*\.footer-brand[^\n]*\n", "", page)
 
 STICKY_CSS = """
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
