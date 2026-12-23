@@ -143,7 +143,7 @@ for _pat in (
 ):
     page = re.sub(_pat, "", page)
 j = _main_style_end(page)
-page = page[:j] + ANIM_CSS + page[j:]
+page = page[:j].rstrip("\n") + "\n" + ANIM_CSS.strip("\n") + "\n" + page[j:]
 if ".domain:last-child" not in page:
     j = _main_style_end(page)
     page = page[:j] + "\n.domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }\n.domains > .domain:last-child { margin-bottom: clamp(2.5rem, 5vw, 4rem); }\n" + page[j:]
