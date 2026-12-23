@@ -51,7 +51,7 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .hero-art { position: absolute; right: -1rem; top: 0; width: clamp(300px, 36vw, 440px); pointer-events: none; }
 .hero-art .hero-nodes circle { fill: currentColor; stroke: none; }
 .hero > :not(.hero-art) { position: relative; }
-@media (max-width: 860px) { .hero-art { width: 240px; right: -3rem; opacity: .7; } }
+@media (max-width: 860px) { .hero-art { width: 240px; right: -.5rem; opacity: .7; } }
 @media print { .hero-art { display: none; } }
 .footer-art { width: min(100% - 3rem, 72rem); margin-inline: auto; padding-top: 1.25rem; }
 .footer-art svg { display: block; width: 100%; height: auto; }
