@@ -35,12 +35,12 @@ EXTRA_CSS = """
 details { margin-top: .5rem; }
 summary { cursor: pointer; font-size: .8rem; color: var(--muted); width: fit-content; }
 summary:hover { color: var(--ink); }
-details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width: 44rem; }
+details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width: var(--prose-measure, 48rem); }
 .options { margin: .5rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; }
 .options li { padding: .15rem 0; border: 0; }
 .options li::before { content: "– "; color: var(--border-strong); }
 audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
-.podcast-note { color: var(--muted); font-size: .9rem; max-width: 48rem; }
+.podcast-note { color: var(--muted); font-size: .9rem; max-width: var(--prose-measure, 48rem); }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .review + .domain { margin-top: 0; padding-top: calc(clamp(2.5rem, 5vw, 4rem) * 2); border-top: 0; }
@@ -65,6 +65,8 @@ audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
 .transcript p { margin: .45rem 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
 .transcript strong { color: var(--ink); }
 .band-art .hero-nodes circle { fill: currentColor; stroke: none; }
+:root { --prose-measure: 48rem; }
+:root[data-width="narrow"] { --prose-measure: 34rem; }
 @keyframes cloud-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(22px,-11px,0); } }
 @keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
 .hero-art .drift-a { animation: cloud-drift 13s ease-in-out infinite alternate; }
@@ -77,7 +79,7 @@ main { flex: 1; }
 .traps strong { color: var(--ink); }
 .traps .trap-sub { display: block; margin-top: .2rem; }
 @media print { .review { width: auto; margin-left: 0; } }
-.res-intro { color: var(--muted); max-width: 48rem; margin: 0 0 .5rem; }
+.res-intro { color: var(--muted); max-width: var(--prose-measure, 48rem); margin: 0 0 .5rem; }
 .res-group h3 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .25rem; }
 .res-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
 .res-links li { border-bottom: 1px solid var(--border); padding: .6rem 0; }
@@ -295,10 +297,11 @@ PAGE = f"""<!doctype html>
   try {{
     const theme = localStorage.getItem("surfsense-clf-theme");
     if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    if (localStorage.getItem("surfsense-text-width") === "narrow") document.documentElement.dataset.width = "narrow";
   }} catch {{}}
 }})();
 </script>
-<noscript><style>.theme-toggle, #print-button {{ display: none; }}</style></noscript>
+<noscript><style>.theme-toggle, #print-button, #width-toggle {{ display: none; }}</style></noscript>
 {style}
 </head>
 <body>

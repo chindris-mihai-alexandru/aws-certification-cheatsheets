@@ -27,7 +27,7 @@ DECK = (
     'official AIF-C01 exam guide</a>.'
 )
 RES_CSS = """
-.res-intro { color: var(--muted); max-width: 48rem; margin: 0 0 .5rem; }
+.res-intro { color: var(--muted); max-width: var(--prose-measure, 48rem); margin: 0 0 .5rem; }
 .res-group h3 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .25rem; }
 .res-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
 .res-links li { border-bottom: 1px solid var(--border); padding: .6rem 0; }
@@ -73,8 +73,9 @@ page = re.sub(r"(\.footer-art \{[^}]*padding-top: )1\.25rem", r"\g<1>.5rem", pag
 # scroll-behavior:auto global, overriding the smooth rule. Remove it; the
 # reduced-motion guard lives in ANIM_CSS below.
 page = re.sub(r"\n  html \{ scroll-behavior: auto; \}\n  \* \{ transition-duration: \.01ms !important; \}\n\}", "", page)
-page = re.sub(r"(\.(?:podcast-note|res-intro) \{[^}]*max-width: )(?:52|44)rem", r"\g<1>48rem", page)
-page = re.sub(r"(details p \{[^}]*max-width: )52rem", r"\g<1>44rem", page)
+page = re.sub(r"(\.(?:podcast-note|res-intro) \{[^}]*max-width: )(?:52|44|48)rem", r"\g<1>var(--prose-measure, 48rem)", page)
+page = re.sub(r"(details p \{[^}]*max-width: )(?:52|44)rem", r"\g<1>var(--prose-measure, 48rem)", page)
+page = re.sub(r"(\.deck \{[^}]*max-width: )44rem", r"\g<1>var(--prose-measure, 48rem)", page)
 page = re.sub(r"(body \{ min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column);(\s*\})", r"\1; overflow-x: clip;\2", page, count=1)
 if "html { scroll-behavior: smooth; overflow-x" not in page:
     # 100vw on the full-bleed band includes classic scrollbars; clip the axis
@@ -179,6 +180,8 @@ else:
                             ".band-art svg { display: block; width: 100%; height: auto; }\n.band-art .hero-nodes circle { fill: currentColor; stroke: none; }", 1)
 
 ANIM_CSS = """
+:root { --prose-measure: 48rem; } /* cloud-drift-measure */
+:root[data-width="narrow"] { --prose-measure: 34rem; } /* cloud-drift-measure-narrow */
 @media (max-width: 860px) { .hero-art { right: -.5rem; } } /* cloud-drift-mobile */
 @keyframes cloud-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(22px,-11px,0); } }
 @keyframes footer-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(10px,-4px,0); } }
@@ -234,12 +237,12 @@ ARTIFACTS_CSS = """
 details { margin-top: .5rem; }
 summary { cursor: pointer; font-size: .8rem; color: var(--muted); width: fit-content; }
 summary:hover { color: var(--ink); }
-details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width: 44rem; }
+details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width: var(--prose-measure, 48rem); }
 .options { margin: .5rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; }
 .options li { padding: .15rem 0; border: 0; }
 .options li::before { content: "– "; color: var(--border-strong); }
 audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
-.podcast-note { color: var(--muted); font-size: .9rem; max-width: 48rem; }
+.podcast-note { color: var(--muted); font-size: .9rem; max-width: var(--prose-measure, 48rem); }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 """
 
