@@ -40,7 +40,7 @@ details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width:
 .options li { padding: .15rem 0; border: 0; }
 .options li::before { content: "– "; color: var(--border-strong); }
 audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
-.podcast-note { color: var(--muted); font-size: .9rem; max-width: 44rem; }
+.podcast-note { color: var(--muted); font-size: .9rem; max-width: 48rem; }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 .domains { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .review + .domain { margin-top: 0; padding-top: calc(clamp(2.5rem, 5vw, 4rem) * 2); border-top: 0; }
@@ -77,7 +77,7 @@ main { flex: 1; }
 .traps strong { color: var(--ink); }
 .traps .trap-sub { display: block; margin-top: .2rem; }
 @media print { .review { width: auto; margin-left: 0; } }
-.res-intro { color: var(--muted); max-width: 44rem; margin: 0 0 .5rem; }
+.res-intro { color: var(--muted); max-width: 48rem; margin: 0 0 .5rem; }
 .res-group h3 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .25rem; }
 .res-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
 .res-links li { border-bottom: 1px solid var(--border); padding: .6rem 0; }

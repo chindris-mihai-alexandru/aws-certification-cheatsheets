@@ -27,7 +27,7 @@ DECK = (
     'official AIF-C01 exam guide</a>.'
 )
 RES_CSS = """
-.res-intro { color: var(--muted); max-width: 44rem; margin: 0 0 .5rem; }
+.res-intro { color: var(--muted); max-width: 48rem; margin: 0 0 .5rem; }
 .res-group h3 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .25rem; }
 .res-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
 .res-links li { border-bottom: 1px solid var(--border); padding: .6rem 0; }
@@ -73,7 +73,7 @@ page = re.sub(r"(\.footer-art \{[^}]*padding-top: )1\.25rem", r"\g<1>.5rem", pag
 # scroll-behavior:auto global, overriding the smooth rule. Remove it; the
 # reduced-motion guard lives in ANIM_CSS below.
 page = re.sub(r"\n  html \{ scroll-behavior: auto; \}\n  \* \{ transition-duration: \.01ms !important; \}\n\}", "", page)
-page = re.sub(r"(\.(?:podcast-note|res-intro) \{[^}]*max-width: )52rem", r"\g<1>44rem", page)
+page = re.sub(r"(\.(?:podcast-note|res-intro) \{[^}]*max-width: )(?:52|44)rem", r"\g<1>48rem", page)
 page = re.sub(r"(details p \{[^}]*max-width: )52rem", r"\g<1>44rem", page)
 page = re.sub(r"(body \{ min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column);(\s*\})", r"\1; overflow-x: clip;\2", page, count=1)
 if "html { scroll-behavior: smooth; overflow-x" not in page:
@@ -239,7 +239,7 @@ details p { color: var(--muted); font-size: .9rem; line-height: 1.55; max-width:
 .options li { padding: .15rem 0; border: 0; }
 .options li::before { content: "– "; color: var(--border-strong); }
 audio { width: 100%; max-width: 34rem; margin-top: 1rem; display: block; }
-.podcast-note { color: var(--muted); font-size: .9rem; max-width: 44rem; }
+.podcast-note { color: var(--muted); font-size: .9rem; max-width: 48rem; }
 @media print { details:not([open]) > :not(summary) { display: block; } }
 """
 
