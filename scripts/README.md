@@ -9,6 +9,14 @@ Run from the repo root, in any order (each script is independent and idempotent)
     python3 scripts/build_aif_resources.py  # updates aif-c01/index.html deck, footer, resources, hero mark
     python3 scripts/build_readme.py         # README.md from resources.json
 
+Section order is canonical on every exam page, and the builders enforce it:
+exam domains in official-guide order, then Exam traps, Weak-topic drills
+(where the exam has them), Flashcards, Practice quiz, Podcast, and
+Resources used to prep last. Sections are numbered sequentially in that
+order, in the table of contents and in the section heads. A new exam page
+follows the same sequence; the CLF builder's page template and the AIF
+builder's resources relocation are the enforcement points.
+
 Inputs:
 
 - `resources.json`: prep links shared by both exam pages and the README (single source).

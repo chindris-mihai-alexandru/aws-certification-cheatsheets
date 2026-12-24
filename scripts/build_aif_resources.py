@@ -48,7 +48,7 @@ def res_group(g):
 SECTION = f"""<!-- resources:aif-c01:start -->
     <section class="domain" aria-labelledby="resources-used-to-prep">
       <div class="domain-head">
-        <span class="domain-num">06</span>
+        <span class="domain-num">10</span>
         <h2 id="resources-used-to-prep">Resources used to prep</h2>
         <span class="weight">Prep links</span>
       </div>
@@ -211,13 +211,10 @@ else:
     page = page.replace('<section class="review" aria-labelledby="exam-traps">',
                         '<section class="review" aria-labelledby="exam-traps">\n  <span class="band-art" aria-hidden="true">' + cloud_svg() + "</span>", 1)
 
-TOC_ROW = ('<li><a href="#resources-used-to-prep"><span class="toc-num">06</span>'
+TOC_ROW = ('<li><a href="#resources-used-to-prep"><span class="toc-num">10</span>'
            '<span class="toc-label">Resources used to prep</span>'
            '<span class="toc-weight">Prep links</span></a></li>')
 if page.count('href="#resources-used-to-prep"') == 0:
-    traps_num = '<span class="toc-num">06</span><span class="toc-label">Exam traps</span>'
-    if traps_num in page:
-        page = page.replace(traps_num, '<span class="toc-num">07</span><span class="toc-label">Exam traps</span>', 1)
     m = re.search(r'(<li><a href="#exam-traps">.*?</li>)', page, re.S)
     assert m, "exam-traps TOC row not found"
     page = page.replace(m.group(1), TOC_ROW + "\n      " + m.group(1), 1)
@@ -262,8 +259,8 @@ if fc_path.exists():
         f'<details><summary>Answer</summary><p>{inline_html(a.strip())}</p></details></li>'
         for n, q, a in fc
     )
-    artifacts_blocks.append(_domain_section("08", "flashcards", "Flashcards", f"{len(fc)} cards", f'<ol class="cards">{items}</ol>'))
-    toc_new.append((f"{len(fc)} cards", '<li><a href="#flashcards"><span class="toc-num">08</span><span class="toc-label">Flashcards</span><span class="toc-weight">%s</span></a></li>' % f"{len(fc)} cards"))
+    artifacts_blocks.append(_domain_section("07", "flashcards", "Flashcards", f"{len(fc)} cards", f'<ol class="cards">{items}</ol>'))
+    toc_new.append((f"{len(fc)} cards", '<li><a href="#flashcards"><span class="toc-num">07</span><span class="toc-label">Flashcards</span><span class="toc-weight">%s</span></a></li>' % f"{len(fc)} cards"))
 qz_path = SRC_DIR / "quiz.md"
 if qz_path.exists():
     quiz = re.findall(r"\*\*(\d+)\. ([^\n]*)\*\*\n\n((?:- [^\n]*\n)+)\n_Answer: ([^\n]*?)_(?:\n|\Z)", qz_path.read_text())
@@ -273,8 +270,8 @@ if qz_path.exists():
         ohtml = "".join(f"<li>{esc(o)}</li>" for o in olist)
         items.append(f'<li><p class="quiz-q">{n}. {inline_html(q.strip())}</p><ul class="options">{ohtml}</ul>'
                      f'<details><summary>Answer</summary><p>{inline_html(ans.strip())}</p></details></li>')
-    artifacts_blocks.append(_domain_section("09", "practice-quiz", "Practice quiz", f"{len(quiz)} questions", f'<ol class="quizlist">{"".join(items)}</ol>'))
-    toc_new.append((f"{len(quiz)} questions", '<li><a href="#practice-quiz"><span class="toc-num">09</span><span class="toc-label">Practice quiz</span><span class="toc-weight">%s</span></a></li>' % f"{len(quiz)} questions"))
+    artifacts_blocks.append(_domain_section("08", "practice-quiz", "Practice quiz", f"{len(quiz)} questions", f'<ol class="quizlist">{"".join(items)}</ol>'))
+    toc_new.append((f"{len(quiz)} questions", '<li><a href="#practice-quiz"><span class="toc-num">08</span><span class="toc-label">Practice quiz</span><span class="toc-weight">%s</span></a></li>' % f"{len(quiz)} questions"))
 mp3_path = HERE / "aif-c01" / "aif-c01-podcast.mp3"
 if mp3_path.exists():
     label = "Audio"
@@ -299,10 +296,17 @@ if mp3_path.exists():
                   '<audio controls preload="metadata" src="aif-c01-podcast-short.mp3">'
                   'Your browser does not support audio playback. <a href="aif-c01-podcast-short.mp3">Download the MP3</a>.</audio>'
                   + short_t + '</details>')
-    artifacts_blocks.append(_domain_section("10", "podcast", "Podcast", label, inner))
-    toc_new.append((label, '<li><a href="#podcast"><span class="toc-num">10</span><span class="toc-label">Podcast</span><span class="toc-weight">%s</span></a></li>' % label))
+    artifacts_blocks.append(_domain_section("09", "podcast", "Podcast", label, inner))
+    toc_new.append((label, '<li><a href="#podcast"><span class="toc-num">09</span><span class="toc-label">Podcast</span><span class="toc-weight">%s</span></a></li>' % label))
 
 if artifacts_blocks:
+    # Canonical section order (scripts/README.md): domains, exam traps,
+    # flashcards, practice quiz, podcast, resources last. Resources is
+    # generated inside the domains container; move it into this block, last.
+    res_m = re.search(r"<!-- resources:aif-c01:start -->.*?<!-- resources:aif-c01:end -->", page, re.S)
+    if res_m:
+        page = page[:res_m.start()] + page[res_m.end():]
+        artifacts_blocks.append(res_m.group(0).strip())
     if ".cards" not in page:
         j = _main_style_end(page)
         page = page[:j] + ARTIFACTS_CSS + page[j:]
@@ -323,11 +327,21 @@ if artifacts_blocks:
         assert n == 1, "artifacts markers malformed"
     else:
         page = page.replace("</main>", block + "\n</main>", 1)
-    # The TOC lists every section once, numbered, in page order.
+    # The TOC lists every section once, numbered, in canonical page order.
     page = page.replace(
         '<span class="toc-num">&mdash;</span><span class="toc-label">Exam traps</span>',
-        '<span class="toc-num">07</span><span class="toc-label">Exam traps</span>',
+        '<span class="toc-num">06</span><span class="toc-label">Exam traps</span>',
     )
+    for label, num in [("Exam traps", "06"), ("Flashcards", "07"), ("Practice quiz", "08"),
+                       ("Podcast", "09"), ("Resources used to prep", "10")]:
+        page = re.sub(r'(<span class="toc-num">)[^<]*(</span><span class="toc-label">' + re.escape(label) + r'</span>)',
+                      rf'\g<1>{num}\g<2>', page)
+    res_row = re.search(r'[ \t]*<li><a href="#resources-used-to-prep">.*?</li>\n', page, re.S)
+    podcast_row = re.search(r'<li><a href="#podcast">.*?</li>', page, re.S)
+    if res_row and podcast_row and res_row.start() < podcast_row.start():
+        row = res_row.group(0).strip()
+        page = page.replace(res_row.group(0), "", 1)
+        page = page.replace(podcast_row.group(0), podcast_row.group(0) + "\n      " + row, 1)
     if 'href="#flashcards"' not in page:
         m = re.search(r'(<li><a href="#exam-traps">.*?</li>)', page, re.S)
         assert m, "exam-traps TOC row not found for artifacts"
